@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#071b33"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Medi Service | Medicine Price Finder & Order Desk</title>
+<style>
+:root{--navy:#102a43;--blue:#176b87;--teal:#18a6a6;--ink:#172b3a;--muted:#607487;--line:#dce8ee;--soft:#f1f8fa;--gold:#d6a84f}
+*{box-sizing:border-box}body{margin:0;padding:22px;background:linear-gradient(145deg,#eaf4f7,#f7fafc 48%,#e8f2f5);color:var(--ink);font-family:Inter,Arial,sans-serif}
+main{max-width:1120px;margin:auto}.hero{background:linear-gradient(120deg,#102a43,#176b87 68%,#18a6a6);color:#fff;border-radius:22px;padding:25px 25px 22px;box-shadow:0 12px 30px #102a4325;position:relative;overflow:hidden}.hero:after{content:'+';position:absolute;right:26px;top:-40px;font-size:190px;line-height:1;color:#ffffff12;font-weight:200;pointer-events:none}.brand{font-size:12px;letter-spacing:3px;font-weight:800;color:#c7edf0;margin-bottom:10px}.hero h1{font-size:30px;margin:0 0 8px;letter-spacing:.2px}.sub{color:#e1f1f4;line-height:1.55;max-width:700px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;margin:15px 0;box-shadow:0 5px 18px #17384b0a}.section-title{font-size:16px;color:var(--navy);font-weight:800}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+input[type=search],textarea,input[type=text]{width:100%;padding:14px;border:1px solid #c8d8e1;border-radius:11px;font-size:15px;outline:none;background:#fbfdfe;color:var(--ink)}input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #18a6a61c}textarea{min-height:110px;resize:vertical}input[type=file]{max-width:100%;padding:9px;border:1px dashed #9bb8c5;border-radius:10px;background:#f7fbfc}
+button{padding:11px 15px;border:0;border-radius:10px;background:linear-gradient(120deg,var(--blue),var(--teal));color:white;font-weight:800;cursor:pointer}button:hover{filter:brightness(.96)}button.gray{background:#eaf1f4;color:#234354;border:1px solid #d7e4e9}button.danger{background:#fff0ee;color:#a3332b;border:1px solid #f0c9c4}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row input[type=file]{flex:1;min-width:220px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.stat{background:#eaf7f7;color:#126c75;padding:8px 11px;border-radius:9px;font-size:13px;font-weight:700}#results,#orderItems{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;margin-top:10px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e8eef1;font-size:13px;vertical-align:middle}th{background:#f0f6f8;color:#456273;font-size:11px;text-transform:uppercase;letter-spacing:.5px}tr.best{background:#effaf6}.price{font-weight:800;white-space:nowrap;color:#087d67}.rank{font-weight:800;color:#647b8b;width:42px}.small{font-size:12px;color:var(--muted)}.empty{text-align:center;padding:28px;color:var(--muted);background:#f8fbfc;border-radius:12px}.pill{display:inline-block;background:#e4f6f1;color:#087d67;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800}.note{font-size:12px;color:var(--muted);line-height:1.55}.upload-tools{display:grid;grid-template-columns:1fr;gap:12px}.divider{height:1px;background:var(--line);margin:14px 0}.total-bar{background:#f0f8f8;padding:13px 15px;border-radius:12px;color:var(--navy)}
+@media(max-width:600px){body{padding:10px}.hero{padding:20px 17px;border-radius:17px}.hero h1{font-size:25px}.card{padding:13px}table{min-width:640px}}
+@media(max-width:700px){
+ body{padding:8px}
+ .hero h1{font-size:22px;line-height:1.25}
+ .card{padding:12px;margin:10px 0}
+ button{min-height:44px}
+ input,textarea,select{font-size:16px!important}
+ .row{gap:7px}
+ .row>*{max-width:100%}
+ #results,#orderItems{ -webkit-overflow-scrolling:touch; }
+}
+@supports(padding:max(0px)){body{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));}}
+
+/* MEDI SERVICE — premium visual refresh */
+:root{--navy:#071b33;--blue:#123b63;--teal:#0f9f9a;--ink:#14283d;--muted:#65788d;--line:#dce5ed;--soft:#f3f7fb;--gold:#d7ad58}
+body{background:radial-gradient(ellipse at 8% 0%,#dcebf4 0,transparent 38%),linear-gradient(145deg,#eef3f8 0%,#f8fafc 55%,#e9f1f6 100%);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+main{max-width:1160px}
+.hero{background:linear-gradient(118deg,#071b33 0%,#10395d 56%,#087f83 100%);border:1px solid #ffffff24;border-radius:24px;padding:30px 30px 27px;box-shadow:0 18px 42px #071b3330}
+.hero:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff18;border-radius:50%;right:-65px;top:-110px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06}
+.hero:after{content:"✚";right:32px;top:12px;font-size:74px;line-height:1;color:#e3bd6b25;font-weight:300}
+.brand{display:inline-flex;align-items:center;gap:9px;color:#f0cf86;font-size:12px;letter-spacing:3.5px;font-weight:900;margin-bottom:13px}
+.brand:before{content:"✚";display:inline-grid;place-items:center;width:27px;height:27px;border:1px solid #d7ad5880;border-radius:8px;color:#e7c77e;font-size:15px;letter-spacing:0}
+.hero h1{font-size:clamp(24px,4vw,34px);font-weight:850;letter-spacing:-.6px;margin-bottom:9px}
+.sub{color:#d9e8f2;font-size:14px;max-width:680px}
+.card{border:1px solid #dce5ed;border-radius:19px;padding:20px;margin:17px 0;background:linear-gradient(180deg,#fff 0%,#fcfdff 100%);box-shadow:0 8px 24px #1836500b;transition:box-shadow .2s,border-color .2s}
+.card:focus-within{border-color:#9ac9cb;box-shadow:0 10px 28px #0b77730e}
+.section-title{font-size:16px;color:#102c49;letter-spacing:.1px}
+.section-head{margin-bottom:13px}
+input[type=search],textarea,input[type=text],select{background:#f8fafc;border:1px solid #d4e0e9;border-radius:12px;color:#14283d;transition:border-color .15s,box-shadow .15s}
+input[type=search]:focus,textarea:focus,input[type=text]:focus,select:focus{border-color:#0f9f9a;box-shadow:0 0 0 4px #0f9f9a16}
+input[type=file]{background:#f7fafc;border:1px dashed #a9bdcc;border-radius:12px;color:#526a7e}
+button{background:linear-gradient(115deg,#123b63,#0b8585);border:1px solid #0b777d;border-radius:11px;padding:12px 17px;box-shadow:0 4px 10px #0d52651c;letter-spacing:.1px;transition:transform .15s,filter .15s,box-shadow .15s}
+button:hover{filter:brightness(1.05);transform:translateY(-1px);box-shadow:0 7px 15px #0d526526}
+button:active{transform:translateY(0)}
+button.gray{background:#edf3f7;color:#24435a;border:1px solid #d6e1e9;box-shadow:none}
+button.danger{background:#fff5f3;color:#a13a32;border:1px solid #f0d0ca;box-shadow:none}
+.stat{background:#eaf7f5;color:#087b77;border:1px solid #d3eeea;border-radius:10px;padding:8px 12px}
+.pill{background:#fff7e8;color:#8a6423;border:1px solid #f0dfbb;border-radius:30px;padding:5px 10px}
+th{background:#edf3f7;color:#36546a;border-bottom:1px solid #dce5ed}
+td{border-bottom:1px solid #edf1f4}
+tr.best{background:#eefaf5}
+.price{color:#087b68}
+.empty{background:linear-gradient(135deg,#f8fbfd,#f1f7f9);border:1px dashed #d5e2e9;border-radius:13px}
+.total-bar{background:linear-gradient(100deg,#eaf6f5,#f4f8fb);border:1px solid #d9ecea;border-radius:13px}
+.note{color:#6b7e90}
+#orderCard{border-top:3px solid #d7ad58}
+@media(max-width:600px){.hero{padding:22px 18px}.hero:after{right:16px;top:15px;font-size:54px}.card{border-radius:15px;padding:14px}}
+
+/* Clear responsive offer cards */
+#results .offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:12px}
+#results .offer-card{border:1px solid #dce5ed;border-radius:15px;padding:14px;background:#fff;box-shadow:0 4px 14px #1836500a;min-width:0}
+#results .offer-card.top-offer{border:2px solid #0f9f9a;background:linear-gradient(145deg,#f0fbf8,#fff 72%)}
+#results .offer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:11px}
+#results .offer-name{font-size:15px;font-weight:850;color:#102c49;overflow-wrap:anywhere}
+#results .offer-rank{font-size:11px;color:#65788d;margin-top:4px}
+#results .discount-badge{flex:none;background:#e4f6f1;color:#087d67;border:1px solid #c8eae0;border-radius:11px;padding:7px 10px;font-size:17px;font-weight:900;white-space:nowrap}
+#results .offer-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#results .offer-detail{background:#f5f8fa;border:1px solid #e8eef2;border-radius:9px;padding:8px;min-width:0}
+#results .offer-detail .label{font-size:10px;text-transform:uppercase;letter-spacing:.45px;color:#718497;font-weight:800;margin-bottom:4px}
+#results .offer-detail .value{font-size:13px;font-weight:750;color:#203c52;overflow-wrap:anywhere}
+#results .offer-detail.rate .value{color:#087d67;font-size:15px}
+#results .offer-actions{display:flex;align-items:center;gap:8px;margin-top:11px}
+#results .offer-actions input{width:75px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+#results .offer-actions button{flex:1}
+#results .offer-list-name{margin-top:10px;padding:9px 10px;background:#edf5fa;border:1px solid #d9e7ef;border-radius:9px}
+#results .offer-list-name .label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#637b8e;font-weight:850;margin-bottom:4px}
+#results .offer-list-name .value{font-size:13px;font-weight:850;color:#123b63;overflow-wrap:anywhere}
+@media(max-width:600px){#results .offer-grid{grid-template-columns:1fr}#results .offer-card{padding:12px}}
+
+/* ===== MEDI SERVICE: refined premium grid + bold, tidy borders ===== */
+:root{
+  --navy:#07182b;--blue:#123b5d;--teal:#078b83;--ink:#10283c;
+  --muted:#64798b;--line:#b9cbd6;--soft:#f1f6f8;--gold:#d9b568;
+}
+body{
+  background:
+    radial-gradient(ellipse at 5% 0%,#d5e7eb 0,transparent 34%),
+    radial-gradient(ellipse at 100% 12%,#dce8f1 0,transparent 32%),
+    linear-gradient(145deg,#eaf0f4 0%,#f8fafb 52%,#e6eef2 100%);
+  color:var(--ink);
+}
+main{max-width:1240px}
+.hero{
+  background:linear-gradient(118deg,#061629 0%,#103957 52%,#087d78 100%);
+  border:1px solid #d8b66b80;
+  border-radius:23px;padding:29px 30px;
+  box-shadow:0 18px 42px #07182b35;
+}
+.hero h1{letter-spacing:-.7px}
+.brand{color:#f1d18b}
+.card{
+  background:linear-gradient(155deg,#fff 0%,#fafdff 100%);
+  border:1px solid #c4d3dc;border-radius:17px;
+  box-shadow:0 8px 25px #102d4210;
+  padding:18px;
+}
+.section-title{color:#0b2b46}
+input[type=search],input[type=text],textarea,select{
+  background:#f8fbfc;border:1.5px solid #b9cbd6;border-radius:10px;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:#078b83;box-shadow:0 0 0 3px #078b831a;
+}
+button{
+  background:linear-gradient(115deg,#103b5c,#078b83);
+  border:1px solid #087c7b;border-radius:10px;
+  box-shadow:0 4px 11px #0b53621b;
+}
+button.gray{background:#edf3f6;color:#173c54;border:1.5px solid #bdcdd6}
+button.danger{background:#fff4f1;color:#9e382e;border:1.5px solid #e6bdb5}
+.stat{background:#e5f4f1;color:#08766f;border:1px solid #b8ddd5}
+.pill{background:#fff8e9;color:#805e22;border:1px solid #e7d3a5}
+#results .offer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));
+  gap:11px;
+  align-items:stretch;
+  margin-top:13px;
+}
+#results .offer-card{
+  display:flex;flex-direction:column;
+  min-width:0;padding:13px;
+  border:1.5px solid #aebfca;border-radius:13px;
+  background:linear-gradient(160deg,#fff 0%,#f8fbfc 100%);
+  box-shadow:0 4px 12px #102d420c;
+}
+#results .offer-card.top-offer{
+  border:2px solid #078b83;
+  background:linear-gradient(145deg,#eaf8f4 0%,#fff 70%);
+  box-shadow:0 7px 18px #078b8318;
+}
+#results .offer-top{gap:8px;margin-bottom:9px}
+#results .offer-name{font-size:14px;line-height:1.35}
+#results .offer-rank{font-size:10px}
+#results .discount-badge{
+  background:#e4f4ed;color:#08745e;border:1.5px solid #9bcfbd;
+  border-radius:9px;padding:6px 8px;font-size:16px;
+}
+#results .offer-details{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+}
+#results .offer-detail{
+  background:#f3f7f9;border:1.5px solid #c1d0d9;
+  border-radius:8px;padding:7px 8px;
+}
+#results .offer-detail .label{font-size:9px;letter-spacing:.55px}
+#results .offer-detail .value{font-size:12px;line-height:1.35}
+#results .offer-detail.rate .value{font-size:14px}
+#results .offer-list-name{
+  margin-top:8px;padding:8px 9px;
+  background:#edf4f8;border:1.5px solid #b9cbd6;border-radius:8px;
+}
+#results .offer-list-name .label{font-size:9px}
+#results .offer-list-name .value{font-size:12px;line-height:1.35}
+#results .offer-actions{margin-top:auto;padding-top:9px}
+#results .offer-actions input{
+  width:68px;padding:8px;border:1.5px solid #b9cbd6;border-radius:8px;
+}
+#results .offer-actions button{padding:10px 11px}
+table{border-collapse:separate;border-spacing:0;border:1.5px solid #b9cbd6;border-radius:10px;overflow:hidden}
+th,td{border-right:1px solid #c4d1d9;border-bottom:1px solid #c4d1d9}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{background:#eaf1f5;color:#294b61}
+tr.best{background:#eaf7f2}
+.total-bar{background:linear-gradient(100deg,#e7f4f1,#f2f6f8);border:1.5px solid #b8d8d1}
+#orderCard{border-top:3px solid var(--gold)}
+@media(min-width:980px){
+  #results .offer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:620px) and (max-width:979px){
+  #results .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  body{padding:8px}
+  .hero{padding:21px 17px;border-radius:17px}
+  .hero h1{font-size:22px}
+  .card{padding:12px;border-radius:14px}
+  #results .offer-grid{grid-template-columns:1fr;gap:9px}
+  #results .offer-card{padding:12px}
+  #results .offer-detail{padding:7px}
+}
+
+
+/* ===== DISTINCT MEDI SERVICE LOOK: graphite / jade / citrus ===== */
+:root{
+  --navy:#142820;--blue:#1b4738;--teal:#a7c957;--ink:#1d3028;
+  --muted:#718078;--line:#c8d2c9;--soft:#f4f5ed;--gold:#d88b55;
+}
+body{
+  background:
+    radial-gradient(ellipse at 2% 0%,#dce7d5 0,transparent 34%),
+    radial-gradient(ellipse at 100% 8%,#e8e3d5 0,transparent 30%),
+    #f0f2eb;
+  color:#1d3028;
+}
+main{max-width:1200px}
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#142820 0%,#1e4938 58%,#315b42 100%);
+  border:1px solid #b5cc7c;border-radius:25px;
+  padding:32px 30px 29px;
+  box-shadow:0 18px 40px #172c201f;
+}
+.hero:before{
+  content:"";position:absolute;width:260px;height:260px;right:-75px;top:-135px;
+  border:1px solid #d8e8a355;border-radius:50%;
+  box-shadow:0 0 0 24px #d8e8a31a,0 0 0 50px #d8e8a311;
+}
+.hero:after{content:"✳";right:35px;top:20px;color:#d6e7a522;font-size:78px}
+.brand{color:#d8ed9b;letter-spacing:4px}
+.brand:before{color:#d8ed9b;border-color:#d8ed9b88}
+.hero h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.8px}
+.sub{color:#dce8d8}
+.card{
+  background:#fffefa;border:1px solid #d5ddd2;border-radius:17px;
+  box-shadow:0 8px 24px #203a2910;padding:19px;
+}
+.section-title{color:#1d3b2b}
+input[type=search],input[type=text],textarea,select{
+  background:#fbfcf8;border:1.5px solid #c5d1c5;border-radius:11px;color:#20352a;
+}
+input:focus,textarea:focus,select:focus{border-color:#729b3c;box-shadow:0 0 0 3px #a7c9572b}
+button{
+  background:linear-gradient(120deg,#234d38,#547b35);
+  border:1px solid #3d673b;border-radius:10px;color:#fff;
+  box-shadow:0 4px 10px #234d381b;
+}
+button.gray{background:#eef2e9;color:#294532;border:1.5px solid #cbd6c7;box-shadow:none}
+button.danger{background:#fff3ed;color:#9b4d31;border:1.5px solid #e8c4b2;box-shadow:none}
+.stat{background:#edf4df;color:#466a25;border:1px solid #d6e5b7}
+.pill{background:#fff4e8;color:#96552f;border:1px solid #edd1b8}
+#orderCard{border-top:4px solid #a7c957}
+#results{overflow:visible}
+.result-summary{
+  padding:10px 12px;margin:10px 0 0;background:#f2f5ed;
+  border:1px solid #d8e0d3;border-bottom:0;border-radius:12px 12px 0 0;
+  color:#52645a;font-size:12px;
+}
+.result-summary b{color:#234b35}
+.result-list{
+  border:1.5px solid #c5d2c5;border-radius:0 0 12px 12px;
+  overflow:hidden;background:#fffefa;
+}
+.result-list-head,.result-row{
+  display:grid;grid-template-columns:minmax(250px,2.5fr) .75fr 1fr .8fr 145px;
+  gap:12px;align-items:center;padding:12px 14px;
+}
+.result-list-head{
+  background:#203d2e;color:#e9f1dc;font-size:10px;font-weight:850;
+  text-transform:uppercase;letter-spacing:.8px;
+}
+.result-row{border-top:1px solid #dce3d9;min-width:0}
+.result-row:nth-child(odd){background:#f8faf5}
+.result-row.top-result{background:#f0f6e5;box-shadow:inset 4px 0 #91b94a}
+.result-medicine{min-width:0}
+.result-name{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:850;color:#203b2c;overflow-wrap:anywhere}
+.result-number{
+  flex:none;display:inline-grid;place-items:center;width:23px;height:23px;
+  border-radius:7px;background:#e5ecd9;color:#45652e;font-size:10px;
+}
+.result-meta{margin:5px 0 0 32px;color:#718078;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.result-meta b{color:#52645a}
+.result-meta .supplier-tag{color:#4540a8;font-size:9px;letter-spacing:.45px}
+.result-meta .supplier-name{display:inline-block;color:#20204a;font-size:12px;font-weight:900;background:#eeedff;border:1px solid #d2d0fa;border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.result-meta span{color:#b0b9ae;padding:0 2px}
+.result-discount b{
+  display:inline-block;background:#eaf3d9;color:#476d22;border:1px solid #cbdcae;
+  padding:6px 9px;border-radius:8px;font-size:14px;white-space:nowrap;
+}
+.result-rate b{color:#1c6a50;font-size:13px;white-space:nowrap}
+.result-bonus b{font-size:12px;color:#46584d;overflow-wrap:anywhere}
+.result-actions{display:flex;align-items:center;gap:6px}
+.result-actions input{
+  width:52px;min-width:0;padding:8px 5px;border:1.5px solid #c6d2c5;
+  border-radius:8px;text-align:center;font-size:14px;
+}
+.result-actions button{padding:9px 10px;font-size:11px;white-space:nowrap}
+.mobile-label{display:none}
+table{border:1.5px solid #c5d2c5}
+th{background:#edf2e8;color:#385342}
+th,td{border-color:#d6dfd4}
+td{background:#fffefa}
+.total-bar{background:#f0f5e8;border:1px solid #d2dfc1}
+@media(max-width:760px){
+  .hero{padding:23px 18px;border-radius:18px}
+  .hero:after{right:16px;top:15px;font-size:56px}
+  .card{padding:13px}
+  .result-list-head{display:none}
+  .result-row{
+    grid-template-columns:1fr 1fr;gap:9px 12px;padding:13px 12px;
+  }
+  .result-medicine{grid-column:1/-1}
+  .result-discount,.result-rate,.result-bonus{
+    display:flex;flex-direction:column;gap:4px;align-items:flex-start;
+  }
+  .mobile-label{
+    display:block;color:#7b887d;font-size:9px;font-weight:850;
+    text-transform:uppercase;letter-spacing:.65px;
+  }
+  .result-actions{justify-content:flex-end;align-self:end}
+  .result-meta{font-size:10px;line-height:1.7;margin-top:7px}
+  .result-meta .supplier-name{font-size:12px;white-space:normal}
+}
+@media(max-width:390px){
+  .result-row{grid-template-columns:1fr 1fr;gap:8px}
+  .result-actions input{width:48px}
+  .result-actions button{padding:9px 8px}
+}
+
+
+
+/* ===== MEDI SERVICE: compact single-line mobile layout + fresh indigo/coral theme ===== */
+:root{--navy:#20204a;--blue:#4540a8;--teal:#16a6a1;--ink:#242746;--muted:#727694;--line:#d9d9ec;--soft:#f4f3fb;--gold:#ff866b}
+body{background:linear-gradient(145deg,#eeeffa 0%,#f8f7fc 52%,#e9f4f4 100%);color:#242746;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.hero{background:linear-gradient(112deg,#20204a 0%,#4540a8 62%,#168e91 100%);border:1px solid #a9a5e8;border-radius:20px;box-shadow:0 14px 34px #29275b24}
+.hero:before{border-color:#ffffff22;box-shadow:0 0 0 24px #ffffff0d,0 0 0 50px #ffffff08}
+.hero:after{color:#ffb2a322}.brand{color:#ffc0ae}.brand:before{color:#ffc0ae;border-color:#ffc0ae88}
+.sub{color:#e8e8ff}
+.card{background:#fff;border:1px solid #dcdcf0;border-radius:15px;box-shadow:0 6px 20px #30305d0c}
+.section-title{color:#29275b}
+input[type=search],input[type=text],textarea,select{background:#fbfaff;border:1.5px solid #d1d0e8;color:#242746;border-radius:10px}
+input:focus,textarea:focus,select:focus{border-color:#7771d5;box-shadow:0 0 0 3px #7771d51c}
+button{background:linear-gradient(115deg,#4540a8,#168e91);border:1px solid #4540a8;border-radius:9px;box-shadow:0 3px 9px #4540a81c}
+button.gray{background:#f0effa;color:#39366e;border:1px solid #d8d6ee;box-shadow:none}
+button.danger{background:#fff1ee;color:#a94f43;border:1px solid #f0c9c2;box-shadow:none}
+.stat{background:#e8f6f5;color:#137b7b;border:1px solid #c7e9e6}.pill{background:#fff0ec;color:#a95343;border:1px solid #f4d0c8}
+#orderCard{border-top:3px solid #ff866b}
+.result-summary{background:#f0effb;border-color:#d9d7f0;color:#56577b}.result-summary b{color:#39368a}
+.result-list{border:1px solid #d4d3eb;border-radius:0 0 10px 10px;background:#fff;overflow:hidden}
+.result-list-head{background:#29275b;color:#f5f4ff}
+.result-row{border-top:1px solid #e6e5f2;background:#fff}
+.result-row:nth-child(odd){background:#f8f8fd}
+.result-row.top-result{background:#fff3ef;box-shadow:inset 3px 0 #ff866b}
+.result-name{color:#29275b}.result-number{background:#e9e8fa;color:#4540a8;border-radius:6px}
+.result-meta{color:#777994}.result-meta b{color:#555783}
+.result-discount b{background:#fff0ec;color:#b44e3e;border:1px solid #f4c8bf;border-radius:7px}
+.result-rate b{color:#087e78}.result-bonus b{color:#555873}
+.result-actions input{border:1px solid #cecee7;border-radius:7px;background:#fff}
+.result-actions button{background:linear-gradient(115deg,#4540a8,#168e91)}
+th{background:#efeffa;color:#45436f}td{background:#fff}th,td{border-color:#e0e0ef}
+.total-bar{background:#edf7f6;border:1px solid #cce8e5}
+@media(max-width:760px){
+ body{padding:5px}
+ .hero{padding:17px 13px;border-radius:14px}
+ .hero h1{font-size:19px}.sub{font-size:11px;line-height:1.4;max-width:85%}
+ .brand{font-size:10px;letter-spacing:2.5px;margin-bottom:7px}
+ .card{padding:8px;margin:8px 0;border-radius:11px}
+ .section-head{gap:5px;margin-bottom:7px}.section-title{font-size:13px}
+ #results{overflow:visible}
+ .result-summary{font-size:10px;padding:7px 8px;margin-top:7px}
+ .result-list-head{display:none}
+ .result-row{
+   display:grid;grid-template-columns:minmax(0,1.65fr) minmax(34px,.58fr) minmax(42px,.72fr) minmax(29px,.48fr) minmax(61px,1fr);
+   gap:3px;align-items:center;padding:8px 5px;min-width:0;
+ }
+ .result-medicine{grid-column:auto;min-width:0}
+ .result-name{font-size:9px;line-height:1.2;gap:3px;display:flex;align-items:center;overflow:hidden}
+ .result-number{width:15px;height:15px;font-size:8px;border-radius:4px}
+ .result-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .result-meta{font-size:7px;line-height:1.15;margin:3px 0 0 18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .result-discount,.result-rate,.result-bonus{display:block;min-width:0;text-align:center}
+ .result-discount b{font-size:9px;padding:4px 2px;border-radius:5px;display:block;white-space:nowrap}
+ .result-rate b{font-size:9px;white-space:nowrap}
+ .result-bonus b{font-size:8px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+ .mobile-label{display:block;font-size:7px;line-height:1.1;letter-spacing:0;text-align:center;margin-bottom:3px;color:#777994}
+ .result-actions{display:flex;gap:2px;justify-content:center;align-items:center;min-width:0}
+ .result-actions input{width:25px;min-width:0;padding:5px 1px;font-size:9px!important;height:27px;border-radius:5px}
+ .result-actions button{font-size:8px;padding:6px 4px;min-height:27px;border-radius:5px;letter-spacing:0}
+}
+@media(max-width:360px){
+ .result-row{grid-template-columns:minmax(0,1.5fr) minmax(31px,.55fr) minmax(38px,.68fr) minmax(25px,.42fr) minmax(56px,.95fr);gap:2px;padding:7px 3px}
+ .result-name{font-size:8px}.result-meta{font-size:6.5px;margin-left:16px}
+ .result-actions input{width:22px}.result-actions button{padding:6px 3px;font-size:7px}
+}
+
+
+/* Readability refinement: clear search + supplier-first results */
+#search{
+  border:0!important;border-bottom:2px solid #7771d5!important;border-radius:0!important;
+  background:linear-gradient(180deg,#f4f3ff 0%,#fff 100%)!important;
+  box-shadow:none!important;padding:15px 10px!important;font-size:16px!important;
+}
+#search:focus{border-bottom-color:#168e91!important;box-shadow:0 2px 0 #168e9130!important}
+#search::placeholder{color:#777994;opacity:1}
+.result-meta{font-size:11px;line-height:1.5;white-space:normal;overflow:visible}
+.result-meta .supplier-tag{font-size:10px;letter-spacing:.5px;color:#4540a8}
+.result-meta .supplier-name{
+  display:inline-block;font-size:13px;font-weight:900;line-height:1.35;
+  color:#29275b;background:linear-gradient(100deg,#eeedff,#f4fbfb);
+  border:0;border-bottom:2px solid #8b86dc;border-radius:0;padding:2px 4px;
+  white-space:normal;overflow-wrap:anywhere
+}
+@media(max-width:760px){
+  .result-row{grid-template-columns:minmax(0,1fr) minmax(58px,.55fr);gap:9px 12px;padding:12px 10px}
+  .result-medicine{grid-column:1/-1}
+  .result-name{font-size:13px;line-height:1.35;display:flex;overflow:visible}
+  .result-number{width:21px;height:21px;font-size:10px}
+  .result-meta{font-size:10px;line-height:1.5;margin:5px 0 0 27px;white-space:normal;overflow:visible}
+  .result-meta .supplier-name{font-size:13px}
+  .result-discount,.result-rate,.result-bonus{display:flex;align-items:center;gap:5px;text-align:left}
+  .result-discount{grid-column:1}.result-rate{grid-column:2}.result-bonus{grid-column:1}
+  .mobile-label{font-size:9px;letter-spacing:.2px;text-align:left;margin:0;white-space:nowrap}
+  .result-discount b{font-size:12px;padding:4px 7px}
+  .result-rate b{font-size:12px}.result-bonus b{font-size:11px;white-space:normal}
+  .result-actions{grid-column:2;justify-content:flex-end}
+  .result-actions input{width:48px;min-width:48px;padding:7px 4px;font-size:13px!important;height:34px}
+  .result-actions button{font-size:10px;padding:8px 9px;min-height:34px}
+}
+@media(max-width:360px){.result-row{gap:7px;padding:10px 8px}.result-name{font-size:12px}.result-meta{font-size:9px}}
+
+
+/* ===== 2026 PREMIUM MAROON + BEIGE REFRESH (visual-only) ===== */
+:root{
+ --navy:#54202d;--blue:#713044;--teal:#9a5361;--ink:#34242a;
+ --muted:#75636a;--line:#e0d1c7;--soft:#f3e9df;--gold:#bd8c58;
+ --page:#f2e7dc;--surface:#fffaf4;--surface2:#f7eee5;
+ --accent:#713044;--accent2:#965464;--text:#34242a;
+}
+body{
+ background:radial-gradient(ellipse at 8% 0%,#ead8c9 0,transparent 38%),
+            linear-gradient(145deg,#eee0d3 0%,#f7eee5 55%,#e8d7ca 100%);
+ color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;
+ font-size:16px;
+}
+main{max-width:1260px}
+.hero{
+ background:linear-gradient(118deg,#35151f 0%,#612638 58%,#873e50 100%);
+ border:1px solid #c49a7c;border-radius:24px;padding:32px 32px 29px;
+ box-shadow:0 18px 42px #35151f30;
+}
+.hero h1{font-size:clamp(28px,4vw,38px);line-height:1.2}
+.sub{font-size:15px;line-height:1.6;color:#f2e4dc}
+.brand{font-size:13px;color:#e9c9a5;letter-spacing:3.5px}
+.brand:before{color:#e9c9a5;border-color:#e9c9a588}
+.card{
+ background:var(--surface);border:1px solid var(--line);border-radius:18px;
+ box-shadow:0 8px 24px #4b29300d;padding:21px;
+}
+.section-title{font-size:18px;color:var(--navy)}
+.small,.note{font-size:13px;line-height:1.55;color:var(--muted)}
+input[type=search],input[type=text],input[type=url],textarea,select{
+ background:#fffdf9;color:var(--text);border:1.5px solid #d7c3b7;
+ border-radius:12px;font-size:16px;padding:14px;
+}
+input[type=file]{background:#f8efe6;border:1px dashed #bd9b89;color:#5c4148;font-size:14px}
+input:focus,textarea:focus,select:focus{
+ border-color:#965464;box-shadow:0 0 0 3px #96546420;
+}
+button{
+ background:linear-gradient(115deg,#612638,#914657);color:#fff;
+ border:1px solid #713044;border-radius:11px;padding:12px 17px;
+ font-size:14px;font-weight:800;box-shadow:0 4px 11px #61263820;
+}
+button.gray{background:#f1e5db;color:#5a303b;border:1px solid #ddc8bb;box-shadow:none}
+button.danger{background:#fff0e9;color:#9c413d;border:1px solid #e8c5b9;box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid #bd8c58;outline-offset:2px;
+}
+.stat{background:#efe0d5;color:#713044;border:1px solid #e0c9ba;font-size:14px;padding:9px 12px}
+.pill{background:#f4e6d5;color:#75452e;border:1px solid #e4c9a8;font-size:12px}
+.result-summary{background:#f4e9df;border-color:#e1cec0;color:#654d50}
+.result-summary b{color:#612638}
+.result-list{background:#fffaf4;border-color:#d8c3b7}
+.result-list-head{background:#54202d;color:#fff3e9}
+.result-row{background:#fffaf4;border-color:#eadbd0}
+.result-row:nth-child(odd){background:#f8efe7}
+.result-row.top-result{background:#f3e5dc;box-shadow:inset 4px 0 #a56a58}
+.result-name{color:#54202d;font-size:15px}
+.result-number{background:#ead8cc;color:#713044}
+.result-meta{font-size:12px;color:#75636a;line-height:1.55}
+.result-meta b{color:#5d3b43}
+.result-meta .supplier-tag{color:#713044;font-size:11px}
+.result-meta .supplier-name{color:#54202d;background:#f2e5dc;border-color:#ddc2b4;font-size:14px}
+.result-discount b{background:#f4e4d8;color:#783b42;border-color:#dfbdae;font-size:14px}
+.result-rate b{color:#76502e;font-size:14px}
+.result-bonus b{color:#59434a;font-size:13px}
+.result-actions input{background:#fffdf9;border-color:#d7c3b7;font-size:14px}
+.result-actions button{font-size:12px}
+.mobile-label{color:#806d70;font-size:10px}
+table{border-color:#d8c3b7}
+th{background:#f0e3d8;color:#633b45;font-size:12px}
+th,td{border-color:#e4d5ca}
+td{background:#fffaf4;font-size:14px}
+tr.best{background:#f1e8dc}
+.total-bar{background:#f2e7dc;border:1px solid #dfcbbd;color:#54202d}
+.empty{background:#f8efe7;border:1px dashed #ddc9bc;color:#75636a}
+#orderCard{border-top:4px solid #bd8c58}
+.theme-toggle{
+ float:right;position:relative;z-index:2;touch-action:manipulation;margin:0 0 12px 14px;background:#f1dfd4;color:#54202d;
+ border:1px solid #d4ad9b;box-shadow:none;padding:10px 14px;
+}
+@media(max-width:760px){
+ .hero{padding:22px 17px}
+ .hero h1{font-size:25px}
+ .sub{font-size:13px;max-width:100%}
+ .card{padding:14px}
+ .section-title{font-size:16px}
+ .small,.note{font-size:12px}
+ .result-name{font-size:14px}
+ .result-meta{font-size:11px}
+ .result-meta .supplier-name{font-size:13px}
+ .result-discount b{font-size:13px}
+ .result-rate b{font-size:13px}
+ .result-bonus b{font-size:12px}
+ .mobile-label{font-size:10px}
+ .result-actions input{font-size:14px!important}
+ .result-actions button{font-size:11px}
+}
+@media(max-width:390px){
+ .theme-toggle{padding:8px 10px;font-size:12px}
+}
+
+/* Dark mode: deep maroon surfaces with readable warm text */
+html[data-theme="dark"]{
+ color-scheme:dark;
+ --navy:#f1d8ce;--blue:#d9a5a1;--teal:#d18b91;--ink:#f4e8e1;
+ --muted:#c3aeb0;--line:#633744;--soft:#3b202a;--gold:#d7ad78;
+ --page:#211018;--surface:#321923;--surface2:#40232e;
+ --accent:#a95c6b;--accent2:#c17b83;--text:#f4e8e1;
+}
+html[data-theme="dark"] body{
+ background:radial-gradient(ellipse at 8% 0%,#542536 0,transparent 38%),
+            linear-gradient(145deg,#1b0d14 0%,#28131d 55%,#351923 100%);
+ color:#f4e8e1;
+}
+html[data-theme="dark"] .hero{
+ background:linear-gradient(118deg,#170a11 0%,#421b2a 58%,#692d3d 100%);
+ border-color:#80505b;box-shadow:0 18px 42px #0008;
+}
+html[data-theme="dark"] .card{background:#321923;border-color:#633744;box-shadow:0 8px 24px #0003}
+html[data-theme="dark"] .section-title{color:#f2dcd3}
+html[data-theme="dark"] .small,html[data-theme="dark"] .note,
+html[data-theme="dark"] .result-meta{color:#c3aeb0}
+html[data-theme="dark"] input[type=search],
+html[data-theme="dark"] input[type=text],
+html[data-theme="dark"] input[type=url],
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select{
+ background:#24121a;color:#f6e9e2;border-color:#714451;
+}
+html[data-theme="dark"] input[type=file]{background:#29151e;color:#e8d5d0;border-color:#80505b}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#b69da3}
+html[data-theme="dark"] button{
+ background:linear-gradient(115deg,#713044,#9a4b5c);color:#fff7f1;border-color:#9c5867;
+}
+html[data-theme="dark"] button.gray{background:#482631;color:#f0d9d3;border-color:#704451}
+html[data-theme="dark"] button.danger{background:#482329;color:#ffd8d0;border-color:#89505a}
+html[data-theme="dark"] .theme-toggle{background:#f0e1d7;color:#54202d;border-color:#d4ad9b}
+html[data-theme="dark"] .stat{background:#482833;color:#f1d7cd;border-color:#714451}
+html[data-theme="dark"] .pill{background:#50313a;color:#f0d5c8;border-color:#80535b}
+html[data-theme="dark"] .result-summary{background:#40232e;border-color:#633744;color:#d8c1c1}
+html[data-theme="dark"] .result-summary b{color:#f4d9d1}
+html[data-theme="dark"] .result-list{background:#321923;border-color:#714451}
+html[data-theme="dark"] .result-list-head{background:#1d0e15;color:#f8e8df}
+html[data-theme="dark"] .result-row{background:#321923;border-color:#56303b}
+html[data-theme="dark"] .result-row:nth-child(odd){background:#39202a}
+html[data-theme="dark"] .result-row.top-result{background:#482832;box-shadow:inset 4px 0 #c17b83}
+html[data-theme="dark"] .result-name{color:#f4e1d9}
+html[data-theme="dark"] .result-number{background:#59313d;color:#f4d9d1}
+html[data-theme="dark"] .result-meta b{color:#ead0cb}
+html[data-theme="dark"] .result-meta .supplier-tag{color:#e2aeb5}
+html[data-theme="dark"] .result-meta .supplier-name{background:#4b2b37;color:#ffe5df;border-color:#80505b}
+html[data-theme="dark"] .result-discount b{background:#57313b;color:#ffd9d1;border-color:#89515c}
+html[data-theme="dark"] .result-rate b{color:#e6c29d}
+html[data-theme="dark"] .result-bonus b{color:#e5d1ce}
+html[data-theme="dark"] .result-actions input{background:#24121a;color:#f6e9e2;border-color:#714451}
+html[data-theme="dark"] .mobile-label{color:#c4a9ad}
+html[data-theme="dark"] th{background:#482631;color:#f2dcd3}
+html[data-theme="dark"] td{background:#321923;color:#f1e4df}
+html[data-theme="dark"] th,html[data-theme="dark"] td{border-color:#593440}
+html[data-theme="dark"] tr.best{background:#432a31}
+html[data-theme="dark"] .total-bar{background:#482833;border-color:#714451;color:#f4e1d9}
+html[data-theme="dark"] .empty{background:#39202a;border-color:#714451;color:#c3aeb0}
+html[data-theme="dark"] #listManager .row{border-color:#633744!important}
+html[data-theme="dark"] #listManager b{color:#f2ded7}
+html[data-theme="dark"] .divider{background:#633744}
+html[data-theme="dark"] #search{
+ background:#24121a!important;color:#f6e9e2!important;
+ border-bottom-color:#bd7d89!important;
+}
+html[data-theme="dark"] #search::placeholder{color:#b69da3}
+
+</style>
+<style id="mr-results-css">
+:root{--mr-card:#fff;--mr-line:#d5e0e8;--mr-ink:#102a43;--mr-muted:#5b7083;--mr-soft:#f2f7fa;--mr-accent:#0f7f86;--mr-accent2:#123b63;--mr-hi:#fff7e3;--mr-hiline:#e2b84f;--mr-disc:#b4372b;--mr-disc-bg:#fdeceb;--mr-chip:#e8f1fb;--mr-chipink:#123b63;--mr-good:#087d67}
+html[data-theme="dark"]{--mr-card:#3a2029;--mr-line:#6a3b48;--mr-ink:#f6e8e4;--mr-muted:#d1b4b0;--mr-soft:#2b151e;--mr-accent:#38c3bf;--mr-hi:#473019;--mr-hiline:#d7ad58;--mr-disc:#ffb4a8;--mr-disc-bg:#512a2d;--mr-chip:#4b2a39;--mr-chipink:#ffe3dc;--mr-good:#6fe0c3}
+#results{overflow:visible}
+.mr-summary{background:var(--mr-soft);border:1px solid var(--mr-line);border-radius:14px;padding:13px 16px;margin:4px 0 14px;font-size:16px;color:var(--mr-ink);line-height:1.5}
+.mr-summary b{font-weight:900}.mr-sumnote{font-size:13.5px;color:var(--mr-muted);margin-top:3px}
+.mr-group{margin:0 0 22px}
+.mr-ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 4px 10px;border-bottom:3px solid var(--mr-accent);margin-bottom:12px}
+.mr-gname{font-size:20px;font-weight:900;color:var(--mr-ink);overflow-wrap:anywhere}
+.mr-gcount{flex:none;background:var(--mr-accent);color:#fff;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:800}
+.mr-card{background:var(--mr-card);border:1.5px solid var(--mr-line);border-radius:16px;padding:16px 18px;margin:0 0 12px;box-shadow:0 4px 14px #10264a0d}
+.mr-card.mr-best{border-color:var(--mr-hiline);background:linear-gradient(180deg,var(--mr-hi),var(--mr-card) 55%)}
+.mr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mr-name{font-size:19px;font-weight:900;color:var(--mr-ink);line-height:1.3;overflow-wrap:anywhere;flex:1;min-width:200px}
+.mr-badges{display:flex;gap:6px;flex-wrap:wrap}
+.mr-badge{font-size:12px;font-weight:900;border-radius:20px;padding:5px 11px;white-space:nowrap}
+.mr-b-disc{background:#f2c14e;color:#3b2a00}.mr-b-rate{background:#1c9c7f;color:#fff}
+.mr-who{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:12px 0 14px}
+.mr-lbl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mr-muted);margin-bottom:4px}
+.mr-chip{display:inline-block;background:var(--mr-chip);color:var(--mr-chipink);border-radius:9px;padding:5px 11px;font-size:15px;font-weight:900;overflow-wrap:anywhere}
+.mr-val{font-size:15.5px;font-weight:700;color:var(--mr-ink);overflow-wrap:anywhere}
+.mr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mr-stat{background:var(--mr-soft);border:1px solid var(--mr-line);border-radius:12px;padding:10px 12px;min-width:0}
+.mr-stat b{display:block;font-size:19px;font-weight:900;color:var(--mr-ink);overflow-wrap:anywhere;line-height:1.25}
+.mr-stat .mr-lbl{margin-bottom:3px}
+.mr-s-disc{background:var(--mr-disc-bg);border-color:transparent}.mr-s-disc b{font-size:26px;color:var(--mr-disc)}
+.mr-rate{color:var(--mr-good)!important;white-space:nowrap}
+.mr-act{display:flex;align-items:center;gap:10px;margin-top:14px}
+.mr-qtylbl{font-size:13px;font-weight:800;color:var(--mr-muted);text-transform:uppercase;letter-spacing:.5px}
+.mr-act input{width:92px;height:48px;font-size:18px!important;font-weight:800;text-align:center;padding:0 8px;border:1.5px solid var(--mr-line);border-radius:12px;background:var(--mr-card);color:var(--mr-ink)}
+.mr-act button{flex:1;height:48px;font-size:16px;border-radius:12px;padding:0 18px}
+@media(min-width:900px){.mr-act button{flex:0 0 220px}}
+@media(max-width:700px){
+ .mr-card{padding:14px}.mr-who{grid-template-columns:1fr}
+ .mr-stats{grid-template-columns:1fr 1fr}.mr-s-disc{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+ .mr-s-disc .mr-lbl{margin:0}.mr-gname{font-size:18px}.mr-name{font-size:18px}
+}
+</style>
+
+<style id="clean-theme-css">
+/* ===== MEDI SERVICE — clean theme (final layer: clearer text, calmer colours) ===== */
+html:root:root{
+ --bg1:#eef4f8;--bg2:#f8fbfd;--surface:#ffffff;--surface2:#f3f8fb;--line:#d3e0e9;--ink:#10263b;--muted:#4f667a;
+ --brand:#0e7c86;--brand2:#0b4f6c;--gold:#c99a2e;--danger:#b3372c;--dangerbg:#fdeeec;--good:#0a7a63;--goodbg:#e6f6f1;
+ --btn1:#0b5a78;--btn2:#0e8a8c;--grayBtn:#e7eff5;--grayInk:#17364d;
+ --mr-card:#ffffff;--mr-line:#d3e0e9;--mr-ink:#10263b;--mr-muted:#4f667a;--mr-soft:#f1f7fa;--mr-accent:#0e7c86;--mr-hi:#fff8e6;--mr-hiline:#d9a93a;--mr-disc:#a82f25;--mr-disc-bg:#fdeceb;--mr-chip:#e3f0f8;--mr-chipink:#0b4f6c;--mr-good:#0a7a63;
+ color-scheme:light}
+html[data-theme="dark"]:root:root{
+ --bg1:#0b1622;--bg2:#101f2f;--surface:#15283b;--surface2:#1b3248;--line:#2c4a63;--ink:#f1f6fa;--muted:#b4c6d4;--brand:#46d0c8;--brand2:#7cc4e8;--gold:#e5bb55;--danger:#ff9d90;--dangerbg:#3b2326;--good:#6fe3c6;--goodbg:#123a34;--btn1:#1b7f9c;--btn2:#1fa9a5;--grayBtn:#23405a;--grayInk:#e8f1f7;
+ --mr-card:#15283b;--mr-line:#2c4a63;--mr-ink:#f1f6fa;--mr-muted:#b4c6d4;--mr-soft:#1b3248;--mr-accent:#46d0c8;--mr-hi:#3a3220;--mr-hiline:#e5bb55;--mr-disc:#ffb3a7;--mr-disc-bg:#4a2a2d;--mr-chip:#23405a;--mr-chipink:#e8f4ff;--mr-good:#6fe3c6;
+ color-scheme:dark}
+
+html:root:root body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html:root:root body main{max-width:1100px}
+
+/* Header */
+html:root:root body main .hero{background:linear-gradient(120deg,#0a2540 0%,#0b4f6c 58%,#0e8a8c 100%);color:#fff;border:0;border-radius:22px;padding:28px 28px 26px;box-shadow:0 14px 34px #0a254033}
+html:root:root body main .brand{color:#ffd98a;font-size:13px;letter-spacing:3px;font-weight:900}
+html:root:root body main .hero h1{font-size:clamp(26px,5vw,36px);line-height:1.2;font-weight:900;letter-spacing:-.4px;color:#fff;margin:0 0 10px}
+html:root:root body main .hero .sub{color:#e4f1f8;font-size:16px;line-height:1.6;max-width:720px}
+html:root:root body main .theme-toggle{background:#ffffff1f;color:#fff;border:1.5px solid #ffffff55;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;min-height:42px;box-shadow:none}
+html:root:root body main .theme-toggle:hover{background:#ffffff33}
+
+/* Cards + titles */
+html:root:root body main .card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 6px 20px #0a25400d;color:var(--ink)}
+html:root:root body main #orderCard{border-top:5px solid var(--gold)}
+html:root:root body main .section-title{font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.1px}
+html:root:root body main .section-head{margin-bottom:14px}
+html:root:root body main .pill{background:var(--goodbg);color:var(--good);font-size:13.5px;font-weight:800;border-radius:999px;padding:6px 13px}
+html:root:root body main .stat{background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:800;padding:9px 14px;border-radius:12px}
+html:root:root body main .note{font-size:15px;line-height:1.65;color:var(--muted)}
+html:root:root body main .small{font-size:14px;line-height:1.55;color:var(--muted)}
+html:root:root body main label.small{display:block;font-weight:700;color:var(--ink);font-size:15px}
+html:root:root body main .divider{background:var(--line);height:1.5px;margin:18px 0}
+html:root:root body main .empty{background:var(--surface2);border:2px dashed var(--line);color:var(--muted);font-size:16px;padding:32px 18px;border-radius:14px;text-align:center}
+
+/* Inputs */
+html:root:root body main input[type=search],html:root:root body main textarea,html:root:root body main input[type=text],html:root:root body main input[type=url],html:root:root body main input[type=number],html:root:root body main select{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:13px;font-size:17px!important;padding:14px 16px;min-height:50px}
+html:root:root body main input::placeholder,html:root:root body main textarea::placeholder{color:var(--muted);opacity:.8}
+html:root:root body main input:focus,html:root:root body main textarea:focus,html:root:root body main select:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 22%,transparent);outline:none}
+html:root:root body main #search{font-size:19px!important;padding:16px 18px;border-width:2px}
+html:root:root body main input[type=file]{background:var(--surface2);color:var(--ink);border:2px dashed var(--brand);border-radius:13px;font-size:15px;padding:12px}
+
+/* Buttons */
+html:root:root body main button{background:linear-gradient(120deg,var(--btn1),var(--btn2));color:#fff;border:0;border-radius:12px;font-size:16px;font-weight:800;min-height:46px;padding:11px 18px;letter-spacing:.1px}
+html:root:root body main button.gray{background:var(--grayBtn);color:var(--grayInk);border:1.5px solid var(--line)}
+html:root:root body main button.danger{background:var(--dangerbg);color:var(--danger);border:1.5px solid color-mix(in srgb,var(--danger) 45%,transparent)}
+html:root:root body main button:active{transform:scale(.98)}
+
+/* Uploaded-list rows */
+html:root:root body main #listManager .row{background:var(--surface2);border:1.5px solid var(--line)!important;border-radius:13px!important;padding:12px 14px!important;margin:8px 0!important}
+html:root:root body main #listManager .row>span{font-size:16px!important;color:var(--ink)}
+html:root:root body main #listManager .small{font-size:14px}
+html:root:root body main #listManager button{font-size:14px;min-height:42px;padding:8px 14px}
+
+/* Order table */
+html:root:root body main table{border:1.5px solid var(--line);border-radius:13px;background:var(--surface);min-width:600px}
+html:root:root body main th{background:var(--surface2);color:var(--muted);font-size:13px;font-weight:900;letter-spacing:.5px;padding:13px 12px;border-bottom:2px solid var(--line)}
+html:root:root body main td{font-size:16px;color:var(--ink);padding:14px 12px;border-bottom:1px solid var(--line)}
+html:root:root body main td b{font-size:16.5px}
+html:root:root body main td .small{font-size:13.5px}
+html:root:root body main td input[type=number]{width:88px!important;min-height:44px;padding:8px!important;text-align:center;font-weight:800;border:1.5px solid var(--line)!important;border-radius:10px!important;background:var(--surface2);color:var(--ink)}
+html:root:root body main .price{color:var(--good);font-weight:900;font-size:17px}
+html:root:root body main .total-bar,html:root:root body main #orderCard .row b{font-size:19px;color:var(--ink)}
+html:root:root body main #grandTotal{color:var(--good);font-size:22px;font-weight:900}
+
+/* Footer note */
+html:root:root body main > .note{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;font-size:14.5px}
+
+/* Search results (cards) — a little larger/clearer */
+html:root:root body main .mr-summary{font-size:17px;border-radius:14px}
+html:root:root body main .mr-sumnote{font-size:14.5px}
+html:root:root body main .mr-gname{font-size:21px}
+html:root:root body main .mr-name{font-size:20px}
+html:root:root body main .mr-lbl{font-size:12.5px;color:var(--mr-muted)}
+html:root:root body main .mr-chip{font-size:16px}
+html:root:root body main .mr-val{font-size:16.5px}
+html:root:root body main .mr-stat b{font-size:20px}
+html:root:root body main .mr-s-disc b{font-size:28px}
+html:root:root body main .mr-act button{font-size:17px}
+
+@media(max-width:700px){
+ html:root:root body{padding:10px}
+ html:root:root body main .hero{padding:22px 18px;border-radius:18px}
+ html:root:root body main .hero .sub{font-size:15.5px}
+ html:root:root body main .card{padding:16px;border-radius:16px;margin:14px 0}
+ html:root:root body main .section-title{font-size:19px}
+ html:root:root body main .note{font-size:15px}html:root:root body main .small{font-size:14px}
+ html:root:root body main #listManager .row{flex-direction:column;align-items:stretch}
+ html:root:root body main #listManager button{width:100%}
+ html:root:root body main .row>button{flex:1 1 140px}
+ html:root:root body main .mr-name,html:root:root body main .mr-gname{font-size:19px}
+}
+</style>
+</head><body><main>
+<header class="hero"><div class="brand">MEDI SERVICE</div><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch colour theme">☾ Dark mode</button><h1>Medicine Price Finder & Order Desk</h1><div class="sub">Compare supplier offers, select quantities and prepare a clean order to share as PDF or image.</div></header>
+<section class="card">
+ <div class="section-head"><b class="section-title">Upload supplier lists</b><span class="pill">Flexible file reader</span></div>
+ <div class="stats" id="stats"></div>
+ <p class="note">HTML, PDF, TXT, CSV aur copied text lists upload/paste kar sakte hain. WhatsApp mein list par Share/Download karke yahan Upload se file select karein. Installed app mein WhatsApp ki list par Share → “Medi Service” select karein; file khud yahan load ho jayegi. Text-based PDFs read hongi; scanned/photo PDFs ke liye OCR zaroori ho sakta hai.</p>
+ <div class="upload-tools"><div class="row"><input id="files" type="file" accept=".html,.htm,.pdf,.txt,.csv,.xls,.xlsx,.doc,.docx, text/html,text/plain,text/csv,application/pdf,application/octet-stream" multiple><button class="danger" id="remove" type="button">Delete all uploaded lists</button></div>
+ <div><label class="small" for="pasteSource">List name (optional)</label><input id="pasteSource" type="text" placeholder="e.g. Supplier offer list" style="margin:5px 0 8px"><textarea id="pasteText" placeholder="Paste copied offer list text here..."></textarea><div class="row" style="margin-top:8px"><button id="parsePaste" type="button">Add pasted list</button><span class="small">Tip: PDF se text select/copy karke yahan paste bhi kar sakte hain.</span></div></div>
+ <div class="divider"></div><div><label class="small" for="listUrl">Import list using copied link</label><input id="listUrl" type="url" inputmode="url" placeholder="Paste direct public list link (HTML / PDF / TXT / CSV)" style="margin:5px 0 8px"><div class="row"><button id="importLink" type="button">Paste / Import list link</button><span class="small">Link public aur direct-download hona chahiye. Kuch websites CORS ki wajah se link import block kar sakti hain.</span></div></div></div>
+ <div class="row" style="margin-top:10px"><button class="gray" id="saveNow" type="button">Save lists & order</button><button class="gray" id="exportBackup" type="button">Download backup</button><button class="gray" id="importBackup" type="button">Restore backup</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div><div class="note" id="saveStatus" aria-live="polite">Saved data loads automatically on this device.</div><div class="divider"></div><div class="note" id="uploadStatus">No offer lists loaded. Upload a file or paste list text.</div><div id="listManager" style="margin-top:12px"></div>
+</section>
+<section class="card">
+ <b class="section-title">Search medicine</b>
+ <div style="margin-top:10px"><input id="search" type="search" placeholder="Type medicine name, e.g. ARINAC, PANADOL, AUGMENTIN"></div>
+ <div class="row" style="margin-top:10px"><button class="gray" id="clear" type="button">Clear</button><span class="small">Results sort by highest discount percentage first.</span></div>
+</section>
+<section class="card">
+ <div class="row" style="justify-content:space-between"><b class="section-title">Top 30 offers by discount percentage</b><span class="pill" id="resultCount">0 results</span></div>
+ <div id="results" class="empty">Search a medicine name to see price comparisons.</div>
+</section>
+<section class="card" id="orderCard">
+ <div class="row" style="justify-content:space-between"><b class="section-title">My order</b><span class="pill" id="orderCount">0 items</span></div>
+ <p class="note">Search results mein Qty enter karke “Add to order” dabayein. Yahan quantities edit/remove kar sakte hain.</p>
+ <div id="orderItems" class="empty">No items added to the order yet.</div>
+ <div class="row" style="justify-content:space-between;margin-top:12px"><b>Grand total: <span id="grandTotal">Rs. 0.00</span></b><div class="row"><button id="pdfBtn" type="button">Print / Save PDF</button><button id="pngBtn" type="button">Make PNG</button></div></div>
+ <div class="row" style="margin-top:8px"><button class="gray" id="clearOrder" type="button">Clear order</button><span class="small" id="shareStatus">PDF: print window mein “Save as PDF” select karein. PNG: image download/share hogi.</span></div>
+</section>
+<p class="note">Offers are sorted by discount percentage (highest first). T.P. is shown alongside the offer details. Check the medicine strength, dosage form, pack size and brand before comparing or purchasing; different medicines are not interchangeable.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const BASE=[];
+let records=[];
+let added=[];
+let order=[];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(n){return 'Rs. '+Number(n).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function updateStats(){
+ $('stats').innerHTML='<span class="stat">Lists: '+added.length+'</span><span class="stat">Medicine entries: '+records.length.toLocaleString()+'</span>';
+ renderListManager();
+}
+function listSignature(items){
+ return items.map(r=>[r.name,r.rate,r.discount??'',r.discountText||'',r.bonus||'',r.code||''].join('|').toLowerCase().replace(/\s+/g,' ').trim()).sort().join('\n');
+}
+function addList(name,items,originalFile=null){
+ const signature=listSignature(items);
+ if(added.some(x=>x.signature===signature)){return {duplicate:true};}
+ const id='list_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+ // Keep one authoritative list-owner name across the manager and every search result.
+ const displayName=String(name||'').trim()||'Supplier name unavailable';
+ const tagged=items.map(r=>({...r,source:displayName,listName:displayName,listId:id}));
+ const originalName=originalFile?.name||displayName;
+ records.push(...tagged);added.push({id,name:displayName,supplierName:displayName,records:tagged,signature,fileDataUrl:originalFile?.dataUrl||null,fileType:originalFile?.type||'',fileName:originalName,fileUrl:originalFile?.url||''});
+ persistWorkspace();
+ return {duplicate:false,count:tagged.length};
+}
+function renderListManager(){
+ const host=$('listManager');if(!host)return;
+ if(!added.length){host.innerHTML='';return;}
+ host.innerHTML='<div class="small" style="font-weight:800;margin-bottom:7px">Uploaded lists — open original file, rename or delete</div>'+ 
+ added.map(x=>'<div class="row" style="justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:6px 0"><span style="font-size:13px;overflow-wrap:anywhere;flex:1"><b>'+esc(x.supplierName||x.name)+'</b><span class="small"> · '+(x.records?.length||records.filter(r=>r.listId===x.id).length)+' entries</span></span><button type="button" class="gray" data-open-list="'+esc(x.id)+'">Open PDF / File</button><button type="button" data-rename-list="'+esc(x.id)+'">Edit name</button><button class="danger" type="button" data-remove-list="'+esc(x.id)+'">Delete list</button></div>').join('');
+ host.onclick=event=>{
+  const openBtn=event.target.closest('[data-open-list]');
+  if(openBtn){
+   const id=openBtn.getAttribute('data-open-list'),item=added.find(x=>x.id===id);if(!item)return;
+   if(item.fileDataUrl){
+    // Open a blank tab synchronously during the user click (Android Chrome
+    // blocks delayed popups), then navigate it to a Blob URL rather than a
+    // data: URL (which can appear as about:blank on mobile browsers).
+    const w=window.open('about:blank','_blank');
+    try{
+     const parts=String(item.fileDataUrl).split(',');
+     if(parts.length<2)throw new Error('Saved original file data is incomplete.');
+     const mime=(item.fileType && item.fileType!=='application/octet-stream')?item.fileType:
+       (/\.pdf$/i.test(item.fileName||item.name)?'application/pdf':(/\.html?$/i.test(item.fileName||item.name)?'text/html':'application/octet-stream'));
+     const binary=atob(parts[1]);const bytes=new Uint8Array(binary.length);
+     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+     const blob=new Blob([bytes],{type:mime});
+     const blobUrl=URL.createObjectURL(blob);
+     if(w){w.location.href=blobUrl;}else{
+      const a=document.createElement('a');a.href=blobUrl;a.target='_blank';a.rel='noopener';a.click();
+      $('uploadStatus').textContent='File open karne ke liye browser pop-ups allow karein.';
+     }
+     // Do not revoke immediately: mobile PDF viewers need time to read the Blob URL.
+     setTimeout(()=>URL.revokeObjectURL(blobUrl),120000);
+    }catch(err){if(w)w.close();$('uploadStatus').textContent='Original file open nahi ho saki: '+err.message;alert('Original file open nahi ho saki. Is list ko original PDF se dobara upload karein.');}
+   }else if(item.fileUrl){
+    window.open(item.fileUrl,'_blank','noopener');
+   }else{
+    $('uploadStatus').textContent='Is purani saved list ki original file app mein save nahi thi. Original file dobara upload karein.';
+    alert('Is purani saved list ki original file save nahi thi. Original file dobara upload karein.');
+   }
+   return;
+  }
+  const renameBtn=event.target.closest('[data-rename-list]');
+  if(renameBtn){
+   const id=renameBtn.getAttribute('data-rename-list'),item=added.find(x=>x.id===id);if(!item)return;
+   const next=prompt('Enter the new name for this list:',item.name||'');if(next===null)return;
+   const name=next.trim();if(!name){alert('List name cannot be empty.');return;}
+   item.name=name;item.supplierName=name;
+   records.forEach(r=>{if(r.listId===id){r.source=name;r.listName=name;}});
+   if(Array.isArray(item.records))item.records.forEach(r=>{r.source=name;r.listName=name;});
+   order.forEach(r=>{if(r.listId===id){r.source=name;r.listName=name;}});
+   persistWorkspace();renderListManager();render();renderOrder();$('uploadStatus').textContent='List name updated.';return;
+  }
+  const deleteBtn=event.target.closest('[data-remove-list]');
+  if(deleteBtn){
+   const id=deleteBtn.getAttribute('data-remove-list'),item=added.find(x=>x.id===id);if(!item)return;
+   if(!confirm('Delete only this list: '+item.name+'?'))return;
+   added=added.filter(x=>x.id!==id);records=records.filter(x=>x.listId!==id);order=order.filter(x=>x.listId!==id);
+   renderOrder();persistWorkspace();$('uploadStatus').textContent='Deleted '+item.name+'. Other uploaded lists were kept.';render();
+  }
+ };
+}
+function fileToDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({dataUrl:String(reader.result),type:file.type||'',name:file.name||'Uploaded file'});reader.onerror=()=>reject(reader.error||new Error('File read failed'));reader.readAsDataURL(file);});}
+
+function cleanSupplierCandidate(line){
+ return String(line||'').replace(/\s+/g,' ').replace(/[|•·]+/g,' ').trim()
+  .replace(/^(?:supplier|company|distributor|stockist|vendor|dealer|shop|business)\s*(?:name|title)?\s*[:\-]\s*/i,'')
+  .replace(/\s+(?:developed|powered)\s+by\b[\s\S]*$/i,'').replace(/\s+(?:price list|rate list|item list|offer list|statement|invoice|quotation)\s*$/i,'').trim();
+}
+function validSupplierCandidate(value){
+ const x=cleanSupplierCandidate(value);
+ if(x.length<3||x.length>100)return false;
+ if(/^(?:offer\s*list|price\s*list|rate\s*list|item\s*list|medicine\s*list|supplier\s*list|stock\s*list|invoice|statement|quotation|purchase\s*order|enter\s+customer|customer\s+name|shop\s+title|select\s+supplier|search\s+items|developed\s+by\b.*|powered\s+by\b.*|home|dashboard)$/i.test(x))return false;
+ if(/\b(?:customer name|shop title|enter customer|phone|mobile|address|email|ntn|strn|date|time|page\s*\d+)\b/i.test(x))return false;
+ if(/^\d[\d\s./-]*$/.test(x)||/\b(?:rs\.?\s*\d|p\.?o\.?\s*box\s*\d)\b/i.test(x))return false;
+ return /[A-Za-z]{2}/.test(x);
+}
+function detectHtmlListOwner(doc,fileName){
+ // Read common supplier/shop metadata keys used by different HTML export systems.
+ const scripts=[...doc.querySelectorAll('script')].map(x=>x.textContent||'').join('\n');
+ const keys='shopTitle|supplierName|supplierTitle|companyName|businessName|vendorName|dealerName|distributorName|storeName|shopName';
+ const metaRx=new RegExp('(?:\\b(?:'+keys+')\\b)\\s*[:=]\\s*([\\\'\"])(.*?)\\1','ig');
+ let match;while((match=metaRx.exec(scripts))){if(validSupplierCandidate(match[2]))return cleanSupplierCandidate(match[2]);}
+ // Structured metadata and data attributes.
+ const selectors='[data-shop-title],[data-supplier-name],[data-company-name],[data-business-name],[data-vendor-name]';
+ const attr=doc.querySelector(selectors);
+ if(attr){for(const a of ['data-shop-title','data-supplier-name','data-company-name','data-business-name','data-vendor-name']){const v=attr.getAttribute(a);if(validSupplierCandidate(v))return cleanSupplierCandidate(v);}}
+ for(const el of doc.querySelectorAll('meta[name],meta[property]')){
+  const key=(el.getAttribute('name')||el.getAttribute('property')||'').toLowerCase();
+  if(/supplier|company|business|shop|vendor|author/.test(key)&&validSupplierCandidate(el.content))return cleanSupplierCandidate(el.content);
+ }
+ // Explicit labels anywhere in visible document text.
+ const body=doc.body?.innerText||doc.body?.textContent||'';
+ const labelled=body.match(/^\s*(?:supplier|company|distributor|stockist|vendor|dealer|shop|business)\s*(?:name|title)?\s*[:\-]\s*(.+)$/im);
+ if(labelled&&validSupplierCandidate(labelled[1]))return cleanSupplierCandidate(labelled[1]);
+ // Some supplier exports place the real shop name in a large H2 directly
+ // below the 'DEVELOPED BY ALAM' credit, with browser instructions in H3 tags.
+ // Prefer H2 business headings first so those instructions can never win.
+ const isInstruction = value => /\b(?:to\s+open|android|iphone|google\s+chrome|microsoft\s+edge|use\s+(?:google|microsoft)|developed\s+by|powered\s+by)\b/i.test(String(value||''));
+ const headingText = el => (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
+ const h2Candidates=[...doc.querySelectorAll('h2')].map(headingText);
+ for(const h of h2Candidates){
+  const candidate=cleanSupplierCandidate(h);
+  if(validSupplierCandidate(candidate)&&!isInstruction(h))return candidate;
+ }
+ // Then inspect other prominent business-labelled headings, while excluding
+ // developer credits, usage instructions, and generic application labels.
+ const headings=[...doc.querySelectorAll('h1,h3,[class*=company],[class*=supplier],[class*=shop-name],[id*=company],[id*=supplier]')].map(headingText);
+ for(const h of headings){const candidate=cleanSupplierCandidate(h);if(validSupplierCandidate(candidate)&&!isInstruction(h))return candidate;}
+ return detectSupplierName(body,fileName);
+}
+function detectSupplierName(text,fileName){
+ const rawLines=String(text||'').replace(/\u00a0/g,' ').replace(/\r/g,'\n').split(/\n+/);
+ const lines=rawLines.map(x=>cleanSupplierCandidate(x)).filter(x=>validSupplierCandidate(x) && !/\b(?:developed|powered)\s+by\b/i.test(x));
+ const explicit=rawLines.map(x=>String(x||'').trim()).map(x=>x.match(/(?:supplier|company|distributor|stockist|vendor|dealer|shop|business)\s*(?:name|title)?\s*[:\-]\s*(.+)$/i)).find(Boolean);
+ if(explicit&&validSupplierCandidate(explicit[1]))return cleanSupplierCandidate(explicit[1]);
+ // Prefer business-like names, then the earliest plausible document heading.
+ const branded=lines.slice(0,100).find(x=>/\b(?:pharma(?:ceutical)?s?|brothers|traders|distributors?|agencies|enterprises|medicals?|laboratories|healthcare|company|co\.?|limited|ltd\.?|pvt\.?|stores?|wholesale|marketing|corporation|industries)\b/i.test(x));
+ if(branded)return branded;
+ const heading=lines.slice(0,35).find(x=>x.split(/\s+/).length<=10&&x.length<=75);
+ if(heading)return heading;
+ return String(fileName||'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim()||'Supplier name unavailable';
+}
+
+function parseFile(text,fileName){
+ const doc=new DOMParser().parseFromString(text,'text/html'), out=[];
+ let company='';
+ for(const tr of doc.querySelectorAll('tr')){
+  const cells=[...tr.querySelectorAll(':scope > td, :scope > th')];
+  const vals=cells.map(c=>(c.innerText||c.textContent||'').replace(/\s+/g,' ').trim());
+  const cls=tr.classList;
+  if(cells.length===1 && vals[0] && (cls.contains('company-head')||cls.contains('heading'))){company=vals[0];continue;}
+  const itemRow=cls.contains('item-row')||cls.contains('item');
+  if(!itemRow||vals.length<6)continue;
+  const name=vals[1], rateText=vals[5];
+  const m=rateText.replace(/,/g,'').match(/\d+(?:\.\d+)?/);
+  if(name&&m){const rate=Number(m[0]);const dm=(vals[3]||'').replace(/,/g,'').match(/[\d.]+/);if(Number.isFinite(rate))out.push({name,rate,source:fileName,company,code:vals[0],order:vals[2]||'',discount:dm?Number(dm[0]):null,discountText:vals[3]||'',bonus:vals[4]||''});}
+ }
+ // Generic table fallback: recognize header columns Item Name and T.P/Rate/Price.
+ if(!out.length){
+  for(const table of doc.querySelectorAll('table')){
+   const rows=[...table.querySelectorAll('tr')];
+   let ni=-1,pi=-1,start=-1;
+   rows.forEach((tr,i)=>{
+    const v=[...tr.querySelectorAll(':scope > td,:scope > th')].map(c=>(c.innerText||c.textContent||'').trim().toLowerCase());
+    const n=v.findIndex(x=>/^(item name|item|product|medicine|description)$/.test(x));
+    const p=v.findIndex(x=>/^(t\.p\.?|rate|price|unit price)$/.test(x));
+    if(n>=0&&p>=0){ni=n;pi=p;start=i+1;}
+   });
+   if(start>=0)for(const tr of rows.slice(start)){
+    const v=[...tr.querySelectorAll(':scope > td,:scope > th')].map(c=>(c.innerText||c.textContent||'').replace(/\s+/g,' ').trim());
+    const m=(v[pi]||'').replace(/,/g,'').match(/\d+(?:\.\d+)?/);
+    if(v[ni]&&m)out.push({name:v[ni],rate:Number(m[0]),source:fileName,company:company||'',code:'',order:'',discount:null,discountText:'',bonus:''});
+   }
+  }
+ }
+ return out;
+}
+function parseLooseText(text,fileName){
+ const out=[];
+ const sourceLines=String(text||'').replace(/\u00a0/g,' ').split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
+ const lines=[];let carry='';
+ for(const line of sourceLines){const hasNumber=/\b\d[\d,]*(?:\.\d{1,2})?\b/.test(line);if(!hasNumber){carry+=(carry?' ':'')+line;continue;}lines.push((carry?carry+' ':'')+line);carry='';}
+ if(carry)lines.push(carry);
+ for(let raw of lines){
+  if(raw.length<4 || /^(page\s+\d+|printed|date\s*:|total\s*:|grand total|item\s+name|description\s+rate)/i.test(raw))continue;
+  // A price is usually the last numeric value on an offer line. Ignore obvious serial/code-only lines.
+  const matches=[...raw.matchAll(/(?:rs\.?\s*)?\b\d[\d,]*(?:\.\d{1,2})?\b/gi)];
+  if(!matches.length)continue;
+  let chosen=null;
+  for(let j=matches.length-1;j>=0;j--){
+   const val=Number(matches[j][0].replace(/[^\d.]/g,''));
+   if(Number.isFinite(val)&&val>0){chosen={match:matches[j],val};break;}
+  }
+  if(!chosen)continue;
+  let name=raw.slice(0,chosen.match.index).replace(/[|,:;\-–]+$/,'').trim();
+  // If price appears before the medicine name in extracted text, try text after it.
+  if(name.length<2){name=raw.slice(chosen.match.index+chosen.match[0].length).replace(/^[\s|,:;\-–]+/,'').trim();}
+  name=name.replace(/^\s*(?:\d+\s*[.)\-:]\s*)?/, '').replace(/\b(?:rs\.?|tp|rate|price)\s*$/i,'').trim();
+  if(name.length<2 || /^(?:\d+|rs\.?|total|discount|bonus|qty|quantity)$/i.test(name))continue;
+  // Skip lines that look like totals or page footers.
+  if(/\b(grand\s+total|sub\s*total|net\s+total|page\s+\d+)\b/i.test(name))continue;
+  const pctMatch = raw.match(/(?:\bdiscount\s*[:=]?\s*)?(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
+   const bonusMatch = raw.match(/\b(?:bonus|free)\s*[:=\-]?\s*([^,;|]+)/i);
+   const discount = pctMatch ? Number(pctMatch[1]) : null;
+   const discountText = pctMatch ? pctMatch[0].trim() : '';
+   const bonus = bonusMatch ? bonusMatch[1].trim() : '';
+   out.push({name,rate:chosen.val,source:fileName,company:'',code:'',order:'',discount,discountText,bonus});
+ }
+ // Avoid repeated header/duplicate entries caused by PDF text extraction.
+ return out.filter((r,i,a)=>a.findIndex(x=>x.name.toLowerCase()===r.name.toLowerCase()&&x.rate===r.rate)===i);
+}
+async function readPdf(file){
+ if(!window.pdfjsLib)throw new Error('PDF reader library did not load. Connect to the internet and reload this page, or paste the PDF text.');
+ const bytes=await file.arrayBuffer();
+ const pdf=await pdfjsLib.getDocument({data:bytes}).promise;
+ let pages=[];
+ for(let n=1;n<=pdf.numPages;n++){
+  const page=await pdf.getPage(n), content=await page.getTextContent();
+  const rows={};
+  for(const item of content.items){
+   if(!item.str||!item.str.trim())continue;
+   const y=Math.round(item.transform[5]);
+   (rows[y]??=[]).push({x:item.transform[4],s:item.str});
+  }
+  const ys=Object.keys(rows).map(Number).sort((a,b)=>b-a);
+  for(const y of ys)pages.push(rows[y].sort((a,b)=>a.x-b.x).map(z=>z.s).join(' ').replace(/\s+/g,' ').trim());
+ }
+ return pages.join('\n');
+}
+function addToOrder(r,qty){
+ qty=Math.max(1,Math.floor(Number(qty)||1));
+ const key=(r.listId||r.source)+'|'+r.name+'|'+r.rate;
+ const old=order.find(x=>x.key===key);
+ if(old)old.qty+=qty;else order.push({...r,key,qty});
+ renderOrder();persistWorkspace();
+}
+function renderOrder(){
+ $('orderCount').textContent=order.length+' items';
+ if(!order.length){$('orderItems').className='empty';$('orderItems').textContent='No items added to the order yet.';$('grandTotal').textContent=money(0);return;}
+ $('orderItems').className='';
+ $('orderItems').innerHTML='<table style="min-width:590px"><thead><tr><th>Medicine</th><th>Supplier / File</th><th>T.P.</th><th>Qty</th><th>Amount</th><th></th></tr></thead><tbody>'+order.map((r,i)=>'<tr><td><b>'+esc(r.name)+'</b><div class="small">'+esc(r.company||'')+'</div></td><td>'+esc(r.source)+'</td><td>'+money(r.rate)+'</td><td><input aria-label="Quantity" type="number" min="1" step="1" value="'+r.qty+'" data-qty="'+i+'" style="width:76px;padding:8px;border:1px solid #cbd5e1;border-radius:7px"></td><td class="price">'+money(r.rate*r.qty)+'</td><td><button class="gray" data-del="'+i+'" type="button">Remove</button></td></tr>').join('')+'</tbody></table>';
+ const total=order.reduce((s,r)=>s+r.rate*r.qty,0);$('grandTotal').textContent=money(total);
+ $('orderItems').querySelectorAll('[data-qty]').forEach(el=>el.addEventListener('change',()=>{const i=Number(el.dataset.qty);order[i].qty=Math.max(1,Math.floor(Number(el.value)||1));renderOrder();persistWorkspace();}));
+ $('orderItems').querySelectorAll('[data-del]').forEach(el=>el.addEventListener('click',()=>{order.splice(Number(el.dataset.del),1);renderOrder();persistWorkspace();}));
+}
+function orderMarkup(){
+ const total=order.reduce((s,r)=>s+r.rate*r.qty,0);
+ return '<!doctype html><html><head><meta charset="utf-8"><title>Medicine Order</title><style>body{font-family:Arial;padding:24px;color:#172033}h1{margin-bottom:4px}p{color:#667085}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:10px;border:1px solid #d8dee8;text-align:left;font-size:13px}th{background:#f1f5f9}.total{text-align:right;font-size:19px;font-weight:bold;margin-top:20px}@media print{body{padding:8mm}}</style></head><body><h1 style="color:#176b87;letter-spacing:2px">MEDI SERVICE</h1><h2>Medicine Order</h2><p>Prepared with Medi Service Price Finder</p><table><thead><tr><th>#</th><th>Medicine</th><th>Supplier / Source</th><th>T.P. Rate</th><th>Qty</th><th>Amount</th></tr></thead><tbody>'+order.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.company||r.source)+'</td><td>'+money(r.rate)+'</td><td>'+r.qty+'</td><td>'+money(r.rate*r.qty)+'</td></tr>').join('')+'</tbody></table><div class="total">Grand Total: '+money(total)+'</div></body></html>';
+}
+function makePng(){
+ if(!order.length){alert('Please add items to the order first.');return;}
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),w=1200,rowH=54,top=175,h=top+order.length*rowH+130;
+ canvas.width=w;canvas.height=h;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.fillStyle='#172033';ctx.font='bold 34px Arial';ctx.fillStyle='#176b87';ctx.fillText('MEDI SERVICE',45,55);ctx.fillStyle='#172033';ctx.font='bold 25px Arial';ctx.fillText('Medicine Order',45,91);ctx.font='18px Arial';ctx.fillStyle='#667085';ctx.fillText(new Date().toLocaleString(),45,120);
+ const xs=[45,90,560,790,920,1030];ctx.fillStyle='#eaf0f7';ctx.fillRect(35,top-38,w-70,42);ctx.fillStyle='#253047';ctx.font='bold 17px Arial';['#','Medicine','Supplier / File','T.P.','Qty','Amount'].forEach((t,i)=>ctx.fillText(t,xs[i],top-10));
+ ctx.font='16px Arial';order.forEach((r,i)=>{const y=top+i*rowH;if(i%2===0){ctx.fillStyle='#f8fafc';ctx.fillRect(35,y-28,w-70,rowH);}ctx.fillStyle='#172033';const name=r.name.length>43?r.name.slice(0,40)+'...':r.name;const src=(r.company||r.source);ctx.fillText(String(i+1),xs[0],y);ctx.fillText(name,xs[1],y);ctx.fillText(src.length>25?src.slice(0,22)+'...':src,xs[2],y);ctx.fillText(money(r.rate),xs[3],y);ctx.fillText(String(r.qty),xs[4],y);ctx.fillText(money(r.rate*r.qty),xs[5],y);});
+ const total=order.reduce((s,r)=>s+r.rate*r.qty,0);ctx.font='bold 25px Arial';ctx.fillStyle='#172033';ctx.fillText('Grand Total: '+money(total),w-390,top+order.length*rowH+65);
+ canvas.toBlob(async blob=>{if(!blob)return;const file=new File([blob],'medicine-order.png',{type:'image/png'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='medicine-order.png';a.click();URL.revokeObjectURL(url);if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Medicine Order'});}catch(e){}}},'image/png');
+}
+
+// Persistent local storage: IndexedDB first, localStorage fallback.
+// Lists and orders stay on this device until the user deletes them.
+const DB_NAME = 'MediServiceDB';
+const DB_STORE = 'workspace';
+let __mediRestoring=true;
+function openMediDB(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('IndexedDB unavailable'));return;}
+  const req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE);};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error||new Error('Could not open local database'));
+ });
+}
+async function persistWorkspace(){
+ if(__mediRestoring)return;
+ const payload={added,records,order,savedAt:new Date().toISOString()};
+ try{
+  const db=await openMediDB();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(DB_STORE,'readwrite');
+   tx.objectStore(DB_STORE).put(payload,'current');
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+  });
+  db.close();
+  $('saveStatus').textContent='Saved on this device · '+new Date().toLocaleString();
+ }catch(err){
+  try{
+   localStorage.setItem('mediServiceWorkspace',JSON.stringify(payload));
+   $('saveStatus').textContent='Saved in browser storage · '+new Date().toLocaleString();
+  }catch(e){
+   $('saveStatus').textContent='Could not save automatically. Download a backup to keep your lists safe.';
+  }
+ }
+}
+async function restoreWorkspace(){
+ let payload=null;
+ try{
+  const db=await openMediDB();
+  payload=await new Promise((resolve,reject)=>{
+   const tx=db.transaction(DB_STORE,'readonly');
+   const req=tx.objectStore(DB_STORE).get('current');
+   req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+  });
+  db.close();
+ }catch(e){}
+ if(!payload){
+  try{payload=JSON.parse(localStorage.getItem('mediServiceWorkspace')||'null');}catch(e){}
+ }
+ if(payload&&Array.isArray(payload.added)&&Array.isArray(payload.records)&&Array.isArray(payload.order)){
+  added=payload.added;records=payload.records;order=payload.order;
+  added.forEach(x=>{if(!x.supplierName){const src=records.find(r=>r.listId===x.id&&r.source&&String(r.source).trim())?.source;if(src){x.supplierName=src;x.name=src;}}});
+  render();renderOrder();
+  $('saveStatus').textContent='Your saved lists and order have been restored.';
+ }else{
+  $('saveStatus').textContent='No saved lists on this device yet.';
+ }
+ __mediRestoring=false;
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function exportWorkspaceBackup(){
+ const payload={app:'Medi Service',version:1,added,records,order,exportedAt:new Date().toISOString()};
+ downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'medi-service-backup.json');
+}
+async function importWorkspaceBackup(file){
+ try{
+  const p=JSON.parse(await file.text());
+  if(!p||!Array.isArray(p.added)||!Array.isArray(p.records)||!Array.isArray(p.order))throw new Error('Invalid backup file');
+  added=p.added;records=p.records;order=p.order;
+  added.forEach(x=>{if(!x.supplierName){const src=records.find(r=>r.listId===x.id&&r.source&&String(r.source).trim())?.source;if(src){x.supplierName=src;x.name=src;}}});
+  render();renderOrder();await persistWorkspace();
+  $('uploadStatus').textContent='Backup restored successfully.';
+ }catch(e){$('uploadStatus').textContent='Backup could not be restored: '+e.message;}
+}
+
+function supplierLabel(r){
+ const saved=added.find(x=>x.id===r.listId);
+ const savedName=String(saved?.supplierName||saved?.name||'').trim();
+ const rowName=String(r.listName||r.source||'').trim();
+ const company=String(r.company||'').trim();
+ const usable=x=>x && !/^(?:company not specified|n\/a|unknown|supplier name unavailable)$/i.test(x);
+ return (usable(savedName)?savedName:'') || (usable(rowName)?rowName:'') || (usable(company)?company:'') || 'Supplier name unavailable';
+}
+function render(){
+ const q=$('search').value.trim().toLowerCase();
+ updateStats();
+ if(!q){$('resultCount').textContent='0 results';$('results').className='empty';$('results').textContent='Search a medicine name to see price comparisons.';return;}
+ const found=records.filter(r=>r.name.toLowerCase().includes(q)).sort((a,b)=>(Number(b.discount??-1)-Number(a.discount??-1))||a.rate-b.rate||a.name.localeCompare(b.name)).slice(0,30);
+ $('resultCount').textContent=found.length+' results';
+ if(!found.length){$('results').className='empty';$('results').textContent='No matching medicine found in the loaded lists.';return;}
+ $('results').className='';
+ const groups=new Map();
+ found.forEach(r=>{const k=String(r.name).trim().toLowerCase();if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);});
+ const list=[...groups.values()].flat();
+ const rates=list.map(r=>Number(r.rate)).filter(Number.isFinite),discs=list.map(r=>Number(r.discount)).filter(Number.isFinite);
+ const minRate=rates.length?Math.min(...rates):null,maxDisc=discs.length?Math.max(...discs):null;
+ let idx=0;
+ const card=r=>{const i=idx++;const best=maxDisc!=null&&Number(r.discount)===maxDisc,low=minRate!=null&&Number(r.rate)===minRate;
+  const comp=(r.company&&r.company.trim())?r.company:supplierLabel(r);
+  return '<article class="mr-card'+(best?' mr-best':'')+'">'+
+   '<div class="mr-head"><div class="mr-name">'+esc(r.name)+'</div><div class="mr-badges">'+(best?'<span class="mr-badge mr-b-disc">★ Best discount</span>':'')+(low?'<span class="mr-badge mr-b-rate">Lowest rate</span>':'')+'</div></div>'+
+   '<div class="mr-who"><div><span class="mr-lbl">List owner</span><span class="mr-chip">'+esc(supplierLabel(r))+'</span></div><div><span class="mr-lbl">Company / Distributor</span><span class="mr-val">'+esc(comp)+'</span></div></div>'+
+   '<div class="mr-stats">'+
+    '<div class="mr-stat mr-s-disc"><span class="mr-lbl">Discount</span><b>'+(r.discount!=null&&r.discount!==''?esc(r.discount)+'%':'—')+'</b></div>'+
+    '<div class="mr-stat"><span class="mr-lbl">T.P. Rate</span><b class="mr-rate">'+money(r.rate)+'</b></div>'+
+    '<div class="mr-stat"><span class="mr-lbl">Bonus</span><b>'+esc(r.bonus||'—')+'</b></div>'+
+    '<div class="mr-stat"><span class="mr-lbl">Code</span><b>'+esc(r.code||'—')+'</b></div>'+
+   '</div>'+
+   '<div class="mr-act"><label class="mr-qtylbl" for="qty-'+i+'">Qty</label><input type="number" inputmode="numeric" min="1" value="1" id="qty-'+i+'" aria-label="Quantity"><button type="button" data-add="'+i+'">+ Add to order</button></div>'+
+  '</article>';};
+ const html=[...groups.values()].map(g=>'<section class="mr-group"><div class="mr-ghead"><span class="mr-gname">'+esc(g[0].name)+'</span><span class="mr-gcount">'+g.length+(g.length>1?' offers':' offer')+'</span></div>'+g.map(card).join('')+'</section>').join('');
+ $('results').innerHTML='<div class="mr-summary"><div><b>'+list.length+'</b> offers · <b>'+groups.size+'</b> medicine'+(groups.size>1?'s':'')+'</div><div class="mr-sumnote">Sorted by highest discount first'+(maxDisc!=null?' · Best discount <b>'+maxDisc+'%</b>':'')+(minRate!=null?' · Lowest rate <b>'+money(minRate)+'</b>':'')+'</div></div>'+html;
+ $('results').querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',()=>{addToOrder(list[Number(btn.dataset.add)],$('qty-'+btn.dataset.add).value);btn.textContent='✓ Added';setTimeout(()=>{btn.textContent='+ Add to order';},1200);}));
+}
+$('search').addEventListener('input',render);
+$('clear').onclick=()=>{$('search').value='';render();};
+async function processFiles(fileList){
+ let loaded=0,items=0,duplicates=[],issues=[];
+ for(const f of [...fileList]){
+  try{
+   let parsed=[];const originalFile=await fileToDataUrl(f);
+   if(/\.pdf$/i.test(f.name)){const txt=await readPdf(f);const supplier=detectSupplierName(txt,f.name);parsed=parseLooseText(txt,supplier);}
+   else if(/\.html?$/i.test(f.name)){const txt=await f.text();const htmlDoc=new DOMParser().parseFromString(txt,'text/html');const htmlText=htmlDoc.body.innerText||htmlDoc.body.textContent||'';const supplier=detectHtmlListOwner(htmlDoc,f.name);parsed=parseFile(txt,supplier);if(!parsed.length)parsed=parseLooseText(htmlText,supplier);else parsed=parsed.map(r=>({...r,source:supplier||r.source}));}
+   else {const txt=await f.text();const supplier=detectSupplierName(txt,f.name);parsed=parseLooseText(txt,supplier);}
+   if(parsed.length){const detectedName=parsed.find(r=>r.source&&String(r.source).trim())?.source||f.name;const result=addList(detectedName,parsed,originalFile);if(result.duplicate)duplicates.push(f.name);else{loaded++;items+=result.count;}}
+   else issues.push(f.name+': medicine/price entries detect nahi huay');
+  }catch(err){console.error(err);issues.push(f.name+': '+err.message);}
+ }
+ let msg=(loaded?'Added '+loaded+' file(s), '+items+' entries. ':'');
+ if(duplicates.length)msg+='Duplicate list(s) skipped: '+duplicates.join(', ')+'. ';
+ if(issues.length)msg+='Check: '+issues.join(' | ');
+ $('uploadStatus').textContent=msg||'No new list was added.';
+ $('files').value='';render();persistWorkspace();
+}
+$('files').addEventListener('change',e=>processFiles(e.target.files));
+$('parsePaste').onclick=()=>{const txt=$('pasteText').value.trim();if(!txt){alert('Paste your list text first.');return;}const src=$('pasteSource').value.trim()||detectSupplierName(txt,'Pasted list '+(added.length+1));const parsed=parseLooseText(txt,src);if(!parsed.length){$('uploadStatus').textContent='Text se medicine/price entries detect nahi huay. Format check karein ya text ko rows mein paste karein.';return;}const result=addList(src,parsed);if(result.duplicate){$('uploadStatus').textContent='This list is already uploaded. Duplicate was not added.';return;}$('uploadStatus').textContent='Added '+result.count+' entries. Supplier/list name: '+src+'. Please verify the detected prices and supplier name.';$('pasteText').value='';$('pasteSource').value='';render();persistWorkspace();};
+function normalizeSharedListUrl(raw){
+ let u=new URL(raw);
+ // Convert common share pages into their downloadable endpoints.
+ if(/(^|\.)dropbox\.com$/i.test(u.hostname)){u.searchParams.set('dl','1');}
+ if(/drive\.google\.com$/i.test(u.hostname)){
+  let id=(u.pathname.match(/\/file\/d\/([^/]+)/)||[])[1]||u.searchParams.get('id');
+  if(id){u=new URL('https://drive.google.com/uc');u.searchParams.set('export','download');u.searchParams.set('id',id);}
+ }
+ if(/1drv\.ms$|onedrive\.live\.com$/i.test(u.hostname)){u.searchParams.set('download','1');}
+ return u.href;
+}
+async function importListFromUrl(){
+ const raw=$('listUrl').value.trim();
+ if(!raw){alert('Pehle list ka link paste karein.');return;}
+ let url;try{url=new URL(raw);if(!/^https?:$/.test(url.protocol))throw new Error('Only HTTP/HTTPS links are supported.');}catch(e){$('uploadStatus').textContent='Valid public http/https link paste karein.';return;}
+ const btn=$('importLink');btn.disabled=true;btn.textContent='Importing...';$('uploadStatus').textContent='Link se list download karne ki koshish ho rahi hai...';
+ try{
+  const directUrl=normalizeSharedListUrl(raw);
+  let blob=null,filename='',remoteText='',usedProxy=false,lastError='';
+  try{
+   const response=await fetch(directUrl,{method:'GET',credentials:'omit',redirect:'follow'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   blob=await response.blob();
+   if(!blob.size)throw new Error('Empty file received');
+   const disposition=response.headers.get('content-disposition')||'';
+   const fromHeader=(disposition.match(/filename\*?=(?:UTF-8''|\")?([^;\"]+)/i)||[])[1];
+   filename=fromHeader?decodeURIComponent(fromHeader.replace(/^\"|\"$/g,'')):decodeURIComponent(new URL(directUrl).pathname.split('/').pop()||'Linked_supplier_list');
+  }catch(directErr){
+   lastError=directErr.message;
+   // A standalone HTML app cannot read arbitrary cross-origin links unless
+   // the host allows CORS. Try a text-extraction proxy for public documents.
+   $('uploadStatus').textContent='Direct link browser ne block kiya; public document ka text extract karne ki koshish...';
+   const proxyUrl='https://r.jina.ai/'+directUrl.replace(/^https?:\/\//,'https://');
+   const proxyResponse=await fetch(proxyUrl,{method:'GET',headers:{'Accept':'text/plain'},credentials:'omit'});
+   if(!proxyResponse.ok)throw new Error('Direct link blocked ('+lastError+'); public-link text extraction bhi fail hui (HTTP '+proxyResponse.status+').');
+   remoteText=await proxyResponse.text();
+   if(!remoteText.trim())throw new Error('Link se readable text nahi mila.');
+   usedProxy=true;
+   filename=decodeURIComponent(new URL(directUrl).pathname.split('/').pop()||'Linked_supplier_list');
+  }
+  if(!/\.(html?|pdf|txt|csv)$/i.test(filename)){
+   const type=(blob?.type||'').toLowerCase();
+   const ext=type.includes('pdf')?'.pdf':type.includes('html')?'.html':type.includes('csv')?'.csv':(usedProxy?'.txt':'.txt');filename+=ext;
+  }
+  let parsed=[],listName=$('pasteSource').value.trim()||filename.replace(/\.(html?|pdf|txt|csv)$/i,'').replace(/[_-]+/g,' ').trim();
+  if(usedProxy){
+   listName=$('pasteSource').value.trim()||detectSupplierName(remoteText,listName);
+   parsed=parseLooseText(remoteText,listName);
+  }else{
+   const file=new File([blob],filename,{type:blob.type||'application/octet-stream'});
+   if(/\.pdf$/i.test(filename)){
+    const txt=await readPdf(file);listName=$('pasteSource').value.trim()||detectSupplierName(txt,listName);parsed=parseLooseText(txt,listName);
+   }else if(/\.html?$/i.test(filename)){
+    const txt=await file.text(),doc=new DOMParser().parseFromString(txt,'text/html'),body=doc.body.innerText||doc.body.textContent||'';
+    listName=$('pasteSource').value.trim()||detectHtmlListOwner(doc,listName);parsed=parseFile(txt,listName);if(!parsed.length)parsed=parseLooseText(body,listName);else parsed=parsed.map(r=>({...r,source:listName}));
+   }else{
+    const txt=await file.text();listName=$('pasteSource').value.trim()||detectSupplierName(txt,listName);parsed=parseLooseText(txt,listName);
+   }
+  }
+  if(!parsed.length)throw new Error('Link se file/text mil gaya, lekin medicine aur rate wali rows samajh nahi aayin.');
+  const original=usedProxy?{url:directUrl,name:filename,type:'text/plain'}:{...(await fileToDataUrl(new File([blob],filename,{type:blob.type||'application/octet-stream'}))),url:directUrl};
+  const result=addList(listName,parsed,original);
+  if(result.duplicate){$('uploadStatus').textContent='Ye list pehle se uploaded hai; duplicate add nahi ki.';return;}
+  $('uploadStatus').textContent='Link se list add ho gayi: '+listName+' · '+result.count+' medicine entries.'+(usedProxy?' (Text extraction se import hui; original file kholne par source link khulega.)':'');
+  $('listUrl').value='';$('pasteSource').value='';render();persistWorkspace();
+ }catch(e){console.error(e);$('uploadStatus').textContent='Link import nahi ho saka: '+e.message+' WhatsApp/private/login links import nahi hote; public direct-download link share karein.';}
+ finally{btn.disabled=false;btn.textContent='Paste / Import list link';}
+}
+$('importLink').addEventListener('click',importListFromUrl);
+$('pdfBtn').onclick=()=>{if(!order.length){alert('Please add items to the order first.');return;}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to create the PDF.');return;}w.document.open();w.document.write(orderMarkup().replace('<h1>Medicine Order</h1>','<h1 style="color:#176b87">MEDI SERVICE</h1><h2>Medicine Order</h2>'));w.document.close();w.focus();setTimeout(()=>w.print(),400);};
+$('pngBtn').onclick=makePng;
+$('clearOrder').onclick=()=>{order=[];renderOrder();persistWorkspace();};
+$('saveNow').onclick=()=>persistWorkspace();
+$('exportBackup').onclick=exportWorkspaceBackup;
+$('importBackup').onclick=()=>$('backupFile').click();
+$('backupFile').addEventListener('change',async e=>{if(e.target.files[0])await importWorkspaceBackup(e.target.files[0]);e.target.value='';});
+$('remove').onclick=()=>{
+ if(!records.length&&!added.length){$('uploadStatus').textContent='There are no uploaded lists to delete.';return;}
+ if(!confirm('Delete ALL uploaded supplier lists and clear the current order?'))return;
+ records=[];added=[];order=[];renderOrder();
+ $('uploadStatus').textContent='All uploaded lists and current order have been deleted. You can upload fresh lists now.';
+ $('search').value='';$('files').value='';render();persistWorkspace();
+};
+
+// Theme preference is separate from workspace data; all existing app functions remain unchanged.
+(function(){
+ const root=document.documentElement,btn=document.getElementById('themeToggle');
+ if(!btn)return;
+ let saved='light';
+ try{saved=localStorage.getItem('mediServiceTheme')||'light';}catch(e){}
+ function applyTheme(theme){
+  const dark=theme==='dark';
+  root.setAttribute('data-theme',dark?'dark':'light');
+  btn.textContent=dark?'☀ Light mode':'☾ Dark mode';
+  btn.setAttribute('aria-label',dark?'Switch to beige light theme':'Switch to maroon dark theme');
+  btn.setAttribute('aria-pressed',dark?'true':'false');
+ }
+ applyTheme(saved);
+ btn.addEventListener('click',function(){
+  const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  applyTheme(next);
+  try{localStorage.setItem('mediServiceTheme',next);}catch(e){}
+ });
+})();
+
+
+// ---- Share-to-app (official Web Share Target): files shared from WhatsApp's own Share menu ----
+(async function(){
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){try{await navigator.serviceWorker.register('sw.js');}catch(e){console.warn('SW',e);}}
+ if(!/[?&]shared=1/.test(location.search)||!window.caches)return;
+ try{
+  const cache=await caches.open('medi-share-inbox');const reqs=await cache.keys();const files=[];let text='';
+  for(const req of reqs){const res=await cache.match(req);if(!res)continue;
+   if(req.url.includes('/__shared_text')){text=await res.text();}
+   else{const blob=await res.blob();files.push(new File([blob],decodeURIComponent(res.headers.get('X-Filename')||'shared-file'),{type:blob.type}));}
+   await cache.delete(req);}
+  history.replaceState(null,'',location.pathname);
+  if(files.length){$('uploadStatus').textContent='Received '+files.length+' shared file(s)...';await processFiles(files);}
+  if(text.trim()){$('pasteText').value=text.trim();if(!files.length)$('uploadStatus').textContent='Shared text received in the paste box. Review it, then tap "Add pasted list".';}
+ }catch(e){console.error(e);$('uploadStatus').textContent='Shared file could not be read: '+e.message;}
+})();
+restoreWorkspace();
+</script></body></html>
