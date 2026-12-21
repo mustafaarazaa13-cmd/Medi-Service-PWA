@@ -1280,5 +1280,86 @@ $('remove').onclick=()=>{
   if(text.trim()){$('pasteText').value=text.trim();if(!files.length)$('uploadStatus').textContent='Shared text received in the paste box. Review it, then tap "Add pasted list".';}
  }catch(e){console.error(e);$('uploadStatus').textContent='Shared file could not be read: '+e.message;}
 })();
-restoreWorkspace();
+// ===== LINK IMPORT FIX =====
+const WORKER_URL=''; // apna Worker URL yahan likhein, e.g. 'https://medi-proxy.xxx.workers.dev'
+
+async function fetchLinkText(url){
+ const tries=[];
+ if(WORKER_URL)tries.push(WORKER_URL.replace(/\/$/,'')+'/?url='+encodeURIComponent(url));
+ tries.push(url);
+ if(!WORKER_URL)tries.push('https://r.jina.ai/'+url);
+ let err;
+ for(const t of tries){
+  try{
+   const r=await fetch(t,{credentials:'omit',redirect:'follow'});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const type=(r.headers.get('content-type')||'').toLowerCase();
+   if(type.includes('pdf'))return{blob:await r.blob()};
+   const text=await r.text();
+   if(text.trim().length<30)throw new Error('Khali page');
+   return{text};
+  }catch(e){err=e}
+ }
+ throw err||new Error('Link load nahi hua');
+}
+
+async function loadLinkDeep(url,depth=0){
+ const res=await fetchLinkText(url);
+ if(res.blob)return res;
+ const doc=new DOMParser().parseFromString(res.text,'text/html');
+ const body=(doc.body?.textContent||'').trim();
+ const fr=doc.querySelector('iframe[src],frame[src]');
+ if(fr&&body.length<300&&depth<3)return loadLinkDeep(new URL(fr.getAttribute('src'),url).href,depth+1);
+ const mr=doc.querySelector('meta[http-equiv="refresh" i]');
+ const m=mr&&(mr.content.match(/url=(.+)/i)||[])[1];
+ if(m&&depth<3)return loadLinkDeep(new URL(m.trim().replace(/['"]/g,''),url).href,depth+1);
+ return res;
+}
+
+function htmlRowsToText(doc){
+ doc.querySelectorAll('script,style,noscript').forEach(n=>n.remove());
+ doc.querySelectorAll('td,th').forEach(c=>c.append(' | '));
+ doc.querySelectorAll('tr,br,div,p,li').forEach(n=>n.append('\n'));
+ return doc.body?.textContent||'';
+}
+
+async function importListFromUrl(){
+ const raw=$('listUrl').value.trim();
+ if(!raw){alert('Pehle list ka link paste karein.');return;}
+ let url;
+ try{url=normalizeSharedListUrl(raw);}catch(e){$('uploadStatus').textContent='Valid http/https link paste karein.';return;}
+ const btn=$('importLink');btn.disabled=true;btn.textContent='Importing...';
+ try{
+  $('uploadStatus').textContent='Link load ho raha hai...';
+  const res=await loadLinkDeep(url);
+  let name=$('pasteSource').value.trim(),parsed=[],original;
+  const host=new URL(url).hostname;
+  if(res.blob){
+   const file=new File([res.blob],'Linked list.pdf',{type:'application/pdf'});
+   const txt=await readPdf(file);
+   name=name||detectSupplierName(txt,host);
+   parsed=parseLooseText(txt,name);
+   original={...(await fileToDataUrl(file)),url};
+  }else if(/<(html|table|body|div)/i.test(res.text)){
+   const doc=new DOMParser().parseFromString(res.text,'text/html');
+   name=name||detectHtmlListOwner(doc,host);
+   parsed=parseFile(res.text,name);
+   if(!parsed.length)parsed=parseLooseText(htmlRowsToText(new DOMParser().parseFromString(res.text,'text/html')),name);
+   original={url,name:host,type:'text/html'};
+  }else{
+   name=name||detectSupplierName(res.text,host);
+   parsed=parseLooseText(res.text,name);
+   original={url,name:host,type:'text/plain'};
+  }
+  if(!parsed.length)throw new Error('Link khul gaya lekin medicine/rate rows samajh nahi aayin.');
+  const result=addList(name,parsed,original);
+  if(result.duplicate){$('uploadStatus').textContent='Ye list pehle se uploaded hai.';return;}
+  $('uploadStatus').textContent='List add ho gayi: '+name+' · '+result.count+' entries.';
+  $('listUrl').value='';$('pasteSource').value='';render();persistWorkspace();
+ }catch(e){
+  console.error(e);
+  $('uploadStatus').textContent='Link import nahi ho saka: '+e.message;
+ }finally{btn.disabled=false;btn.textContent='Paste / Import list link';}
+}
+// ===== END LINK IMPORT FIX =====restoreWorkspace();
 </script></body></html>
